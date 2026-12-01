@@ -4,4 +4,5 @@
     <string name="title_activity_main">LMP</string>
     <string name="package_name">com.semilocalmusicplayer.app</string>
     <string name="custom_url_scheme">com.semilocalmusicplayer.app</string>
+    <string name="music_widget_description">로컬 음악을 재생하고 조작하는 위젯</string>
 </resources>

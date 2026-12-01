@@ -13,10 +13,17 @@
     --bg:#101010;
     --panel:#191919;
     --item:#252525;
+    --item-active:#303038;
     --border:#333;
     --text:#fff;
     --muted:#888;
-    --accent:#fff;
+    --accent:#ff4058;
+    --accent-contrast:#fff;
+    --header:rgba(16,16,16,.94);
+    --navbar:#141414;
+    --field:#1c1c1c;
+    --player-surface:rgba(24,24,24,.96);
+    --track:#45454a;
 }
 
 body{
@@ -31,7 +38,7 @@ body{
 button,input,select{font:inherit}
 button{color:inherit;cursor:pointer;border:none;background:none;outline:none}
 button:focus-visible,label:focus-visible{
-    outline:2px solid #fff;
+    outline:2px solid var(--accent);
     outline-offset:2px;
 }
 
@@ -104,7 +111,7 @@ svg{
     transition:background 0.2s;
 }
 
-.folder-button:active{background:#333}
+.folder-button:active{background:var(--item-active)}
 
 input[type=file]{display:none}
 
@@ -122,8 +129,8 @@ input[type=file]{display:none}
     border-radius:10px;
     padding:15px;
     margin-top:10px;
-    background:#fff;
-    color:#000;
+    background:var(--accent);
+    color:var(--accent-contrast);
     font-weight:bold;
     transition:opacity 0.2s;
 }
@@ -140,7 +147,7 @@ input[type=file]{display:none}
     padding:13px;
     margin-top:8px;
     background:var(--panel);
-    color:#fff;
+    color:var(--text);
 }
 
 /* 메인 화면 */
@@ -155,7 +162,7 @@ header{
     padding:18px 16px 10px;
     position:sticky;
     top:0;
-    background:#101010ee;
+    background:var(--header);
     backdrop-filter:blur(12px);
     -webkit-backdrop-filter:blur(12px);
     z-index:5;
@@ -185,8 +192,8 @@ h1{
     width:100%;
     padding:12px;
     margin-top:14px;
-    background:#1c1c1c;
-    color:#fff;
+    background:var(--field);
+    color:var(--text);
     border:1px solid var(--border);
     border-radius:10px;
     outline:none;
@@ -215,15 +222,15 @@ h1{
 }
 
 .chip.active{
-    background:#fff;
-    color:#000;
-    border-color:#fff;
+    background:var(--accent);
+    color:var(--accent-contrast);
+    border-color:var(--accent);
     font-weight:600;
 }
 
 #info{
     padding:8px 16px;
-    color:#999;
+    color:var(--muted);
     font-size:12px;
 }
 
@@ -233,17 +240,17 @@ h1{
     gap:12px;
     padding:12px 16px;
     cursor:pointer;
-    border-bottom:1px solid #161616;
+    border-bottom:1px solid var(--border);
 }
 
-.song:active{background:#222}
+.song:active{background:var(--item-active)}
 
 .song.selected{
-    background:#242424;
+    background:var(--item-active);
 }
 
 .song.selected .name{
-    color:#fff;
+    color:var(--accent);
     font-weight:bold;
 }
 
@@ -254,11 +261,11 @@ h1{
     display:grid;
     place-items:center;
     border-radius:50%;
-    color:#888;
+    color:var(--muted);
 }
 
-.favorite-button:active{background:#333}
-.favorite-button.active{color:#fff}
+.favorite-button:active{background:var(--item-active)}
+.favorite-button.active{color:var(--accent)}
 .favorite-button svg{width:21px;height:21px}
 .favorite-button.active svg{fill:currentColor}
 
@@ -266,7 +273,7 @@ h1{
     width:48px;
     height:48px;
     flex:none;
-    background:#252525;
+    background:var(--item);
     border-radius:8px;
     display:grid;
     place-items:center;
@@ -279,12 +286,12 @@ h1{
     overflow:hidden;
     text-overflow:ellipsis;
     font-size:14px;
-    color:#eee;
+    color:var(--text);
 }
 
 .path{
     font-size:11px;
-    color:#777;
+    color:var(--muted);
     margin-top:4px;
     white-space:nowrap;
     overflow:hidden;
@@ -293,7 +300,7 @@ h1{
 
 #empty{
     text-align:center;
-    color:#777;
+    color:var(--muted);
     padding:50px 20px;
     font-size:14px;
 }
@@ -305,7 +312,7 @@ h1{
     left:50%;
     transform:translateX(-50%);
     width:min(700px,100%);
-    background:#181818f5;
+    background:var(--player-surface);
     backdrop-filter:blur(15px);
     -webkit-backdrop-filter:blur(15px);
     border-top:1px solid var(--border);
@@ -334,7 +341,7 @@ h1{
 
 #sub{
     font-size:11px;
-    color:#888;
+    color:var(--muted);
     margin-top:3px;
     white-space:nowrap;
     overflow:hidden;
@@ -345,14 +352,14 @@ h1{
     width:100%;
     height:16px;
     margin:10px 0 0;
-    accent-color:#fff;
+    accent-color:var(--accent);
     cursor:pointer;
 }
 
 .times{
     display:flex;
     justify-content:space-between;
-    color:#888;
+    color:var(--muted);
     font-size:10px;
 }
 
@@ -369,8 +376,8 @@ h1{
     height:42px;
     padding:9px;
     border-radius:50%;
-    background:#252525;
-    color:#888;
+    background:var(--item);
+    color:var(--muted);
     display:grid;
     place-items:center;
     transition:background 0.2s, color 0.2s;
@@ -378,19 +385,19 @@ h1{
 
 /* 활성화 상태 (셔플/반복 켜짐 시) */
 .controls button.active{
-    background:#fff;
-    color:#000;
+    background:var(--accent);
+    color:var(--accent-contrast);
 }
 
 .controls button.active svg{
-    stroke:#000;
+    stroke:var(--accent-contrast);
 }
 
 .controls #play{
     width:50px;
     height:50px;
-    background:#fff;
-    color:#000;
+    background:var(--accent);
+    color:var(--accent-contrast);
 }
 
 .controls button svg{
@@ -405,7 +412,7 @@ h1{
     gap:16px;
     margin-top:8px;
     font-size:12px;
-    color:#aaa;
+    color:var(--muted);
 }
 
 .speed-row button{
@@ -415,11 +422,11 @@ h1{
     height:28px;
     padding:3px;
     border-radius:7px;
-    background:#252525;
+    background:var(--item);
 }
 
 #speedValue{
-    color:#fff;
+    color:var(--text);
     min-width:58px;
     text-align:center;
     font-variant-numeric:tabular-nums;
@@ -435,10 +442,85 @@ h1{
     height:calc(65px + env(safe-area-inset-bottom));
     padding:4px 12px env(safe-area-inset-bottom);
     display:flex;
-    background:#141414;
+    background:var(--navbar);
     border-top:1px solid var(--border);
     z-index:20;
 }
+
+.settings-button{
+    width:38px;
+    height:38px;
+    flex:none;
+    display:grid;
+    place-items:center;
+    border:1px solid var(--border);
+    border-radius:11px;
+    color:var(--text);
+    background:var(--panel);
+}
+.settings-button svg{width:20px;height:20px}
+
+#app.youtube-mode header{padding:8px 16px 4px}
+#app.youtube-mode header h1,
+#app.youtube-mode header #changeFolders,
+#app.youtube-mode header #search{display:none}
+
+.settings-panel{
+    position:fixed;
+    inset:0;
+    z-index:50;
+    display:flex;
+    justify-content:center;
+    align-items:flex-end;
+    padding:16px;
+    background:rgba(0,0,0,.62);
+}
+.settings-panel.hidden{display:none!important}
+.settings-sheet{
+    width:min(700px,100%);
+    max-height:min(90dvh,820px);
+    overflow:auto;
+    padding:20px 18px calc(20px + env(safe-area-inset-bottom));
+    border:1px solid var(--border);
+    border-radius:22px 22px 14px 14px;
+    background:var(--panel);
+    color:var(--text);
+}
+.settings-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+.settings-header h2{font-size:20px;margin:0}
+.settings-close{width:36px;height:36px;display:grid;place-items:center;border-radius:50%;background:var(--item)}
+.settings-group{padding:16px 0;border-top:1px solid var(--border)}
+.settings-group h3{font-size:14px;margin:0 0 5px}
+.settings-note{font-size:12px;line-height:1.5;color:var(--muted);margin:0 0 12px}
+.theme-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.theme-option{
+    min-width:0;
+    display:flex;
+    align-items:center;
+    gap:9px;
+    padding:10px;
+    border:1px solid var(--border);
+    border-radius:11px;
+    color:var(--text);
+    text-align:left;
+    background:var(--item);
+}
+.theme-option[aria-pressed="true"]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.theme-swatch{width:25px;height:25px;flex:none;border-radius:50%;background:var(--swatch);border:3px solid var(--swatch-surface);box-shadow:0 0 0 1px var(--border)}
+.theme-option-name{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.settings-action{
+    width:100%;
+    padding:11px 12px;
+    margin-top:8px;
+    border-radius:10px;
+    color:var(--text);
+    text-align:left;
+    background:var(--item);
+}
+.tab-setting-list{display:grid;gap:5px}
+.tab-setting-row{display:flex;align-items:center;gap:10px;padding:8px 2px;font-size:13px}
+.tab-setting-row input{width:18px;height:18px;accent-color:var(--accent)}
+.settings-feedback{min-height:16px;margin-top:8px;color:var(--muted);font-size:11px}
 
 .nav-button{
     flex:1;
@@ -448,11 +530,11 @@ h1{
     justify-content:center;
     gap:4px;
     border-radius:9px;
-    color:#888;
+    color:var(--muted);
     font-size:11px;
 }
 
-.nav-button.active{color:#fff}
+.nav-button.active{color:var(--accent)}
 
 /* YouTube 탭 */
 #youtubeView{
@@ -470,8 +552,8 @@ h1{
     flex:1;
     min-width:0;
     padding:12px;
-    background:#1c1c1c;
-    color:#fff;
+    background:var(--field);
+    color:var(--text);
     border:1px solid var(--border);
     border-radius:10px;
     outline:none;
@@ -480,8 +562,8 @@ h1{
 .youtube-action{
     border-radius:9px;
     padding:0 14px;
-    background:#fff;
-    color:#111;
+    background:var(--accent);
+    color:var(--accent-contrast);
     font-weight:600;
 }
 
@@ -495,8 +577,8 @@ h1{
     width:100%;
     margin-top:9px;
     padding:11px;
-    color:#fff;
-    background:#101010;
+    color:var(--text);
+    background:var(--field);
     border:1px solid var(--border);
     border-radius:8px;
 }
@@ -564,13 +646,13 @@ h1{
     display:grid;
     place-items:center;
     border-radius:50%;
-    background:#252525;
-    color:#ddd;
+    background:var(--item);
+    color:var(--text);
 }
 
 .youtube-section-title{
     margin:10px 2px 4px;
-    color:#aaa;
+    color:var(--muted);
     font-size:12px;
     font-weight:600;
     letter-spacing:.04em;
@@ -582,21 +664,21 @@ h1{
     gap:12px;
     align-items:center;
     padding:13px 4px;
-    border-bottom:1px solid #252525;
+    border-bottom:1px solid var(--border);
     cursor:pointer;
     width:100%;
-    color:#fff;
+    color:var(--text);
     text-align:left;
     background:transparent;
 }
 
-.youtube-result.selected{background:#242424}
+.youtube-result.selected{background:var(--item-active)}
 
 .youtube-result-title{
     display:block;
     font-size:13px;
     line-height:1.4;
-    color:#fff;
+    color:var(--text);
 }
 
 .youtube-result-channel{
@@ -613,13 +695,13 @@ h1{
     display:grid;
     place-items:center;
     border-radius:50%;
-    color:#aaa;
-    background:#252525;
+    color:var(--muted);
+    background:var(--item);
 }
 
 .youtube-queue-empty{
     padding:24px 12px;
-    color:#777;
+    color:var(--muted);
     text-align:center;
     font-size:13px;
 }
@@ -685,6 +767,12 @@ button:disabled{
     <header>
         <div class="header-row">
             <h1 id="modeTitle">Music</h1>
+            <button class="settings-button" id="openSettings" aria-label="설정" title="설정">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M19.14 12.94c.04-.3.06-.61.06-.94s-.02-.64-.07-.94l2.03-1.58a.5.5 0 0 0 .12-.64l-1.92-3.32a.5.5 0 0 0-.61-.22l-2.39.96a7.1 7.1 0 0 0-1.63-.94L14.37 2.8a.49.49 0 0 0-.49-.4h-3.76a.49.49 0 0 0-.49.4l-.36 2.52a7.1 7.1 0 0 0-1.63.94l-2.39-.96a.5.5 0 0 0-.61.22L2.72 8.84a.5.5 0 0 0 .12.64l2.03 1.58c-.05.31-.07.63-.07.94s.02.63.07.94l-2.03 1.58a.5.5 0 0 0-.12.64l1.92 3.32c.12.21.37.3.61.22l2.39-.96c.5.39 1.05.71 1.63.94l.36 2.52c.04.23.25.4.49.4h3.76c.24 0 .45-.17.49-.4l.36-2.52c.58-.23 1.13-.55 1.63-.94l2.39.96c.23.09.49 0 .61-.22l1.92-3.32a.5.5 0 0 0-.12-.64l-2.03-1.58z"/>
+                    <circle cx="12" cy="12" r="3.5"/>
+                </svg>
+            </button>
             <button id="changeFolders">폴더 변경</button>
         </div>
         <input id="search" placeholder="노래 제목 또는 폴더 검색">
@@ -731,6 +819,44 @@ button:disabled{
         <div id="youtubeQueue"></div>
         <div id="youtubeResultsTitle" class="youtube-section-title hidden">검색 결과</div>
         <div id="youtubeResults"></div>
+    </section>
+
+    <section id="settingsPanel" class="settings-panel hidden" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+        <div class="settings-sheet">
+            <div class="settings-header">
+                <h2 id="settingsTitle">설정</h2>
+                <button id="closeSettings" class="settings-close" aria-label="설정 닫기" title="닫기">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+                </button>
+            </div>
+
+            <section class="settings-group" aria-labelledby="themeHeading">
+                <h3 id="themeHeading">테마</h3>
+                <p class="settings-note">앱과 음악 위젯에 함께 적용됩니다.</p>
+                <div id="themeOptions" class="theme-grid"></div>
+            </section>
+
+            <section class="settings-group" aria-labelledby="permissionHeading">
+                <h3 id="permissionHeading">음악 파일 및 권한</h3>
+                <p class="settings-note">폴더를 다시 선택해 음악 파일 접근을 관리하거나, Android 설정에서 앱 권한을 바꿀 수 있습니다.</p>
+                <button id="settingsPickPlaylist" class="settings-action">일반 재생 폴더 선택</button>
+                <button id="settingsPickRepeat" class="settings-action">반복 재생 폴더 선택</button>
+                <button id="openAppPermissionSettings" class="settings-action">Android 앱 권한 설정</button>
+                <div id="permissionFeedback" class="settings-feedback" aria-live="polite"></div>
+            </section>
+
+            <section class="settings-group" aria-labelledby="tabsHeading">
+                <h3 id="tabsHeading">하단 탭 표시</h3>
+                <p class="settings-note">선택한 탭만 하단에 표시됩니다. 하나 이상 켜 두어야 합니다.</p>
+                <div class="tab-setting-list">
+                    <label class="tab-setting-row"><input type="checkbox" data-tab-setting="playlist">일반 재생</label>
+                    <label class="tab-setting-row"><input type="checkbox" data-tab-setting="repeat">반복 모드</label>
+                    <label class="tab-setting-row"><input type="checkbox" data-tab-setting="favorites">즐겨찾기</label>
+                    <label class="tab-setting-row"><input type="checkbox" data-tab-setting="youtube">YouTube</label>
+                </div>
+                <div id="tabFeedback" class="settings-feedback" aria-live="polite"></div>
+            </section>
+        </div>
     </section>
 </main>
 
@@ -882,6 +1008,9 @@ const youtubeQueueList = document.getElementById("youtubeQueue");
 const youtubePlayerWrap = document.getElementById("youtubePlayerWrap");
 const youtubeNowPlaying = document.getElementById("youtubeNowPlaying");
 const youtubeChannel = document.getElementById("youtubeChannel");
+const settingsPanel = document.getElementById("settingsPanel");
+const themeOptions = document.getElementById("themeOptions");
+const permissionFeedback = document.getElementById("permissionFeedback");
 
 // 상태 변수
 let playlistSongs = [];
@@ -905,6 +1034,44 @@ let speed = 1.0;
 const MIN_SPEED = 0.25;
 const MAX_SPEED = 3.0;
 const SPEED_STEP = 0.05;
+const TAB_ORDER = ["playlist", "repeat", "favorites", "youtube"];
+const TAB_IDS = {
+    playlist: "playlistTab",
+    repeat: "repeatTab",
+    favorites: "favoritesTab",
+    youtube: "youtubeTab"
+};
+let visibleTabs = [...TAB_ORDER];
+
+function defineTheme(id, label, bg, panel, item, border, text, muted, accent, contrast, scheme = "dark") {
+    return {
+        id, label, scheme,
+        colors: {
+            bg, panel, item, itemActive: item, border, text, muted, accent,
+            accentContrast: contrast, header: bg, navbar: panel, field: item,
+            playerSurface: panel, track: border
+        }
+    };
+}
+
+const THEMES = [
+    defineTheme("graphite", "Graphite", "#101010", "#191919", "#252525", "#353535", "#f5f5f7", "#a5a5ab", "#ff4058", "#ffffff"),
+    defineTheme("midnight", "AMOLED", "#000000", "#0b0b0f", "#17171e", "#2a2a34", "#ffffff", "#a5a5b3", "#ff335e", "#ffffff"),
+    defineTheme("ocean", "Ocean", "#071521", "#0d2333", "#18364b", "#2c4a60", "#eaf7ff", "#9db7c8", "#31c8e8", "#06202a"),
+    defineTheme("sky", "Sky", "#091a2b", "#102a43", "#1c3a55", "#31536e", "#f1f8ff", "#a8c1d8", "#57a9ff", "#08192c"),
+    defineTheme("forest", "Forest", "#0b1710", "#14241a", "#20392a", "#344b3b", "#f0fff4", "#a0b8a7", "#67d98d", "#082012"),
+    defineTheme("mint", "Mint", "#071a18", "#102925", "#183a34", "#2a504a", "#effffb", "#a4c5bd", "#4fe0c4", "#08211c"),
+    defineTheme("lavender", "Lavender", "#171221", "#231a30", "#352845", "#4a395a", "#faf4ff", "#c0b0d2", "#c58cff", "#251034"),
+    defineTheme("rose", "Rose", "#1d1116", "#2b1920", "#3e252f", "#563442", "#fff5f8", "#c7aab4", "#ff709a", "#2d0c1a"),
+    defineTheme("sunset", "Sunset", "#1b110d", "#2c1b13", "#42281d", "#5a382b", "#fff6ef", "#c6aa96", "#ff985e", "#3a1708"),
+    defineTheme("amber", "Amber", "#191406", "#2b230d", "#3d3215", "#5b4a21", "#fff9e9", "#c9b980", "#ffd15c", "#392800"),
+    defineTheme("crimson", "Crimson", "#1c0d12", "#2c141c", "#431f29", "#60303c", "#fff4f6", "#c3a0a9", "#ff536a", "#300d17"),
+    defineTheme("blueberry", "Blueberry", "#101329", "#1b2040", "#2b3560", "#414d78", "#f5f6ff", "#aeb5d1", "#8ea4ff", "#101a4a"),
+    defineTheme("cyber", "Cyber", "#130821", "#211032", "#36184d", "#54236b", "#fdf3ff", "#c5a3d3", "#ee67ff", "#32093e"),
+    defineTheme("paper", "Paper", "#f3f4f8", "#ffffff", "#e7e9ef", "#d4d7e1", "#191b25", "#636879", "#5059c9", "#ffffff", "light"),
+    defineTheme("sand", "Sand", "#f5f0e7", "#fffaf2", "#ede3d3", "#d8cbb7", "#2c261e", "#776b5b", "#987044", "#ffffff", "light"),
+    defineTheme("arctic", "Arctic", "#eef5f8", "#ffffff", "#e5eef3", "#c9dbe4", "#17232b", "#5c6e79", "#087fa8", "#ffffff", "light")
+];
 
 let currentURL = null;
 let activeSong = null;
@@ -959,8 +1126,189 @@ async function initCapacitorBridge() {
             }
         }
     }
+
+    const musicWidget = window.Capacitor.Plugins.MusicWidget;
+    const handleWidgetAction = async () => {
+        if (!musicWidget?.consumePendingAction) return;
+        try {
+            const result = await musicWidget.consumePendingAction();
+            runMusicWidgetAction(result?.action || "");
+        } catch (error) {
+            console.warn("위젯 동작을 처리하지 못했습니다:", error);
+        }
+    };
+    window.addEventListener("musicwidgetaction", handleWidgetAction);
+    window.setTimeout(handleWidgetAction, 0);
 }
 initCapacitorBridge();
+
+let lastMusicWidgetUpdateAt = 0;
+async function syncMusicWidget(force = false) {
+    const widget = window.Capacitor?.Plugins?.MusicWidget;
+    if (!isCapacitor || !widget?.updateState) return;
+    const now = Date.now();
+    if (!force && now - lastMusicWidgetUpdateAt < 5000) return;
+    lastMusicWidgetUpdateAt = now;
+    const title = activeSong ? activeSong.name.replace(/\.[^.]+$/, "") : "";
+    try {
+        await widget.updateState({
+            title,
+            duration: Number.isFinite(audio.duration) ? audio.duration : 0,
+            position: Number.isFinite(audio.currentTime) ? audio.currentTime : 0,
+            isPlaying: Boolean(activeSong && !audio.paused && !audio.ended)
+        });
+    } catch (error) {
+        console.warn("음악 위젯 상태를 갱신하지 못했습니다:", error);
+    }
+}
+
+function runMusicWidgetAction(rawAction) {
+    if (!rawAction || rawAction === "open") return;
+    const separator = rawAction.indexOf(":");
+    const action = separator < 0 ? rawAction : rawAction.slice(0, separator);
+    const value = separator < 0 ? NaN : Number(rawAction.slice(separator + 1));
+    if (action === "previous") prev();
+    if (action === "next") next(true);
+    if (action === "toggle") {
+        if (!audio.src) playButton.click();
+        else if (audio.paused) audio.play().catch(showPlaybackError);
+        else audio.pause();
+    }
+    if (action === "seek" && Number.isFinite(value) && Number.isFinite(audio.duration)) {
+        audio.currentTime = Math.max(0, Math.min(audio.duration, audio.duration * value));
+    }
+}
+
+function applyTheme(themeId, persist = true) {
+    const theme = THEMES.find(item => item.id === themeId) || THEMES[0];
+    const root = document.documentElement;
+    Object.entries(theme.colors).forEach(([key, value]) => {
+        const cssName = key.replace(/[A-Z]/g, letter => `-${letter.toLowerCase()}`);
+        root.style.setProperty(`--${cssName}`, value);
+    });
+    root.style.colorScheme = theme.scheme;
+    root.dataset.theme = theme.id;
+    if (persist) localStorage.setItem("music_theme", theme.id);
+    themeOptions?.querySelectorAll(".theme-option").forEach(button => {
+        button.setAttribute("aria-pressed", String(button.dataset.themeId === theme.id));
+    });
+    const widgetPlugin = window.Capacitor?.Plugins?.MusicWidget;
+    if (isCapacitor && widgetPlugin?.setTheme) {
+        widgetPlugin.setTheme({
+            panel: theme.colors.panel,
+            accent: theme.colors.accent,
+            text: theme.colors.text,
+            muted: theme.colors.muted,
+            track: theme.colors.track
+        }).catch(error => {
+            console.warn("음악 위젯 테마를 적용하지 못했습니다:", error);
+        });
+    }
+}
+
+function renderThemeOptions() {
+    themeOptions.replaceChildren();
+    THEMES.forEach(theme => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "theme-option";
+        button.dataset.themeId = theme.id;
+        button.setAttribute("aria-pressed", String(document.documentElement.dataset.theme === theme.id));
+        button.innerHTML = `<span class="theme-swatch" aria-hidden="true"></span><span class="theme-option-name"></span>`;
+        button.querySelector(".theme-swatch").style.setProperty("--swatch", theme.colors.accent);
+        button.querySelector(".theme-swatch").style.setProperty("--swatch-surface", theme.colors.panel);
+        button.querySelector(".theme-option-name").textContent = theme.label;
+        button.onclick = () => applyTheme(theme.id);
+        themeOptions.appendChild(button);
+    });
+}
+
+function applyVisibleTabs(tabIds, shouldSwitch = true) {
+    const selected = TAB_ORDER.filter(tabId => tabIds.includes(tabId));
+    if (!selected.length) return false;
+    visibleTabs = selected;
+    localStorage.setItem("music_visible_tabs", JSON.stringify(visibleTabs));
+    Object.entries(TAB_IDS).forEach(([tabId, elementId]) => {
+        document.getElementById(elementId).classList.toggle("hidden", !visibleTabs.includes(tabId));
+        const checkbox = document.querySelector(`[data-tab-setting="${tabId}"]`);
+        if (checkbox) checkbox.checked = visibleTabs.includes(tabId);
+    });
+    document.getElementById("youtubeEnter").classList.toggle("hidden", !visibleTabs.includes("youtube"));
+    if (shouldSwitch && app && !app.classList.contains("hidden") && !visibleTabs.includes(currentTab)) {
+        activateFirstVisibleTab();
+    }
+    return true;
+}
+
+function activateFirstVisibleTab() {
+    const first = TAB_ORDER.find(tabId => visibleTabs.includes(tabId)) || "playlist";
+    if (first === "youtube") switchToYoutube();
+    else switchMode(first);
+}
+
+function initializeSettings() {
+    renderThemeOptions();
+    applyTheme(localStorage.getItem("music_theme") || "graphite", false);
+    let savedTabs = TAB_ORDER;
+    try {
+        const parsed = JSON.parse(localStorage.getItem("music_visible_tabs") || "null");
+        if (Array.isArray(parsed)) {
+            const validTabs = TAB_ORDER.filter(tabId => parsed.includes(tabId));
+            if (validTabs.length) savedTabs = validTabs;
+        }
+    } catch (_) {}
+    applyVisibleTabs(savedTabs, false);
+
+    document.getElementById("openSettings").onclick = () => settingsPanel.classList.remove("hidden");
+    document.getElementById("closeSettings").onclick = () => settingsPanel.classList.add("hidden");
+    settingsPanel.onclick = event => {
+        if (event.target === settingsPanel) settingsPanel.classList.add("hidden");
+    };
+    document.addEventListener("keydown", event => {
+        if (event.key === "Escape") settingsPanel.classList.add("hidden");
+    });
+
+    document.querySelectorAll("[data-tab-setting]").forEach(checkbox => {
+        checkbox.onchange = () => {
+            const next = [...document.querySelectorAll("[data-tab-setting]:checked")]
+                .map(input => input.dataset.tabSetting);
+            if (!next.length) {
+                checkbox.checked = true;
+                document.getElementById("tabFeedback").textContent = "하나 이상의 탭을 표시해야 합니다.";
+                return;
+            }
+            document.getElementById("tabFeedback").textContent = "탭 표시 설정을 저장했습니다.";
+            applyVisibleTabs(next);
+        };
+    });
+
+    document.getElementById("settingsPickPlaylist").onclick = async () => {
+        permissionFeedback.textContent = "일반 재생 폴더를 선택해 주세요.";
+        const selected = await pickFilesNative("playlist");
+        permissionFeedback.textContent = selected
+            ? "일반 재생 폴더 접근 권한을 업데이트했습니다."
+            : "선택을 취소했거나 폴더를 읽지 못했습니다. 기존 목록은 유지됩니다.";
+    };
+    document.getElementById("settingsPickRepeat").onclick = async () => {
+        permissionFeedback.textContent = "반복 재생 폴더를 선택해 주세요.";
+        const selected = await pickFilesNative("repeat");
+        permissionFeedback.textContent = selected
+            ? "반복 재생 폴더 접근 권한을 업데이트했습니다."
+            : "선택을 취소했거나 폴더를 읽지 못했습니다. 기존 목록은 유지됩니다.";
+    };
+    document.getElementById("openAppPermissionSettings").onclick = async () => {
+        const plugin = window.Capacitor?.Plugins?.AppSettings;
+        if (!isCapacitor || !plugin?.openAppSettings) {
+            permissionFeedback.textContent = "Android 앱 권한 설정은 설치된 앱에서 열 수 있습니다.";
+            return;
+        }
+        try {
+            await plugin.openAppSettings();
+        } catch (_) {
+            permissionFeedback.textContent = "Android 앱 권한 설정을 열지 못했습니다.";
+        }
+    };
+}
 
 // =========================================================
 // 2. 파일 스토리지 유지 (앱 껐다 켜도 유지) [해결됨]
@@ -1063,7 +1411,7 @@ async function pickFilesNative(type) {
         document.getElementById(
             type === "playlist" ? "playlistStatus" : "repeatStatus"
         ).textContent = "폴더 선택 플러그인을 불러오지 못했습니다.";
-        return;
+        return false;
     }
 
     try {
@@ -1088,6 +1436,7 @@ async function pickFilesNative(type) {
         console.log(
             `[FolderPicker] ${result.folderName}: ${files.length}곡`
         );
+        return true;
     } catch (error) {
         console.error("폴더 선택 오류:", error);
 
@@ -1097,6 +1446,7 @@ async function pickFilesNative(type) {
                 type === "playlist" ? "playlistStatus" : "repeatStatus"
             ).textContent = "폴더를 읽지 못했습니다. 권한과 오류 로그를 확인하세요.";
         }
+        return false;
     }
 }
 
@@ -1175,7 +1525,7 @@ enter.onclick = () => {
     app.classList.remove("hidden");
     player.classList.remove("hidden");
     navbar.classList.remove("hidden");
-    switchMode("playlist");
+    activateFirstVisibleTab();
 };
 
 document.getElementById("changeFolders").onclick = () => {
@@ -1252,7 +1602,7 @@ function switchToYoutube() {
         window.Capacitor.Plugins.BackgroundMode.disable().catch(() => {});
     }
     app.classList.add("youtube-mode");
-    document.querySelector("#app header").classList.add("hidden");
+    document.querySelector("#app header").classList.remove("hidden");
     folderChips.classList.add("hidden");
     info.classList.add("hidden");
     list.classList.add("hidden");
@@ -1730,7 +2080,7 @@ function render() {
         const div = document.createElement("div");
         div.className = `song ${i === index && activeSong ? "selected" : ""}`;
         div.innerHTML = `
-            <div style="width:25px;text-align:center;color:#777;font-size:12px">${displayIdx + 1}</div>
+            <div style="width:25px;text-align:center;color:var(--muted);font-size:12px">${displayIdx + 1}</div>
             <div class="cover"><svg viewBox="0 0 24 24"><path d="M9 18V5l10-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="16" cy="16" r="3"/></svg></div>
             <div class="meta">
                 <div class="name">${song.name.replace(/\.[^.]+$/, "")}</div>
@@ -1776,6 +2126,7 @@ function stopPlayback() {
     range.value = range.max = 0;
     now.textContent = duration.textContent = "0:00";
     syncMediaSessionState(false);
+    syncMusicWidget(true);
 }
 
 
@@ -1787,6 +2138,7 @@ async function loadSong(i, auto = true) {
 
     index = i;
     activeSong = currentSongs[i];
+    syncMusicWidget(true);
 
     try {
         if (isCapacitor && activeSong.uri) {
@@ -1900,8 +2252,16 @@ document.getElementById("repeat").onclick = () => {
 // =========================================================
 audio.onended = () => { if (mode !== "repeat" && !audio.loop) next(false); };
 audio.onerror = () => { if (activeSong) showPlaybackError(); };
-audio.onplay = () => { playButton.innerHTML = iconPause; syncMediaSessionState(true); };
-audio.onpause = () => { playButton.innerHTML = iconPlay; syncMediaSessionState(false); };
+audio.onplay = () => {
+    playButton.innerHTML = iconPause;
+    syncMediaSessionState(true);
+    syncMusicWidget(true);
+};
+audio.onpause = () => {
+    playButton.innerHTML = iconPlay;
+    syncMediaSessionState(false);
+    syncMusicWidget(true);
+};
 
 audio.ontimeupdate = () => {
     if (Number.isFinite(audio.duration)) {
@@ -1917,12 +2277,15 @@ audio.ontimeupdate = () => {
             }).catch(() => {});
         }
     }
+    syncMusicWidget(false);
 };
 audio.onloadedmetadata = () => {
     range.max = Number.isFinite(audio.duration) ? audio.duration : 0;
     duration.textContent = format(audio.duration);
+    syncMusicWidget(true);
 };
 range.oninput = () => { if (Number.isFinite(audio.duration)) audio.currentTime = Number(range.value); };
+audio.onseeked = () => syncMusicWidget(true);
 
 // =========================================================
 // 미디어 세션 (메타데이터 및 상태 업데이트)
@@ -1976,6 +2339,7 @@ function format(sec) {
 
 // 초기 스토리지 데이터 로드 실행
 loadSavedData();
+initializeSettings();
 </script>
 
 </body>

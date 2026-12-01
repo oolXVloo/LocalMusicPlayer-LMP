@@ -6,17 +6,47 @@ import android.content.res.Configuration;
 import android.os.Build;
 import android.os.Bundle;
 import android.util.Rational;
+import android.content.Intent;
 import com.getcapacitor.BridgeActivity;
+import java.lang.ref.WeakReference;
 
 public class MainActivity extends BridgeActivity {
 
+    private static WeakReference<MainActivity> activeInstance = new WeakReference<>(null);
     private boolean pipPlaybackEnabled = false;
 
     @Override
     public void onCreate(Bundle savedInstanceState) {
         registerPlugin(FolderPickerPlugin.class);
         registerPlugin(PictureInPicturePlugin.class);
+        registerPlugin(MusicWidgetPlugin.class);
+        registerPlugin(AppSettingsPlugin.class);
+        MusicWidgetProvider.savePendingAction(this, getIntent());
         super.onCreate(savedInstanceState);
+        activeInstance = new WeakReference<>(this);
+    }
+
+    @Override
+    protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        setIntent(intent);
+        if (MusicWidgetProvider.savePendingAction(this, intent)) {
+            dispatchWidgetAction();
+        }
+    }
+
+    static boolean dispatchWidgetAction(android.content.Context context, Intent intent) {
+        if (!MusicWidgetProvider.savePendingAction(context, intent)) return false;
+        MainActivity activity = activeInstance.get();
+        if (activity == null) return false;
+        activity.dispatchWidgetAction();
+        return true;
+    }
+
+    @Override
+    public void onDestroy() {
+        if (activeInstance.get() == this) activeInstance = new WeakReference<>(null);
+        super.onDestroy();
     }
 
     public void setPipPlaybackEnabled(boolean enabled) {
@@ -69,5 +99,11 @@ public class MainActivity extends BridgeActivity {
                 + active + "}}));";
         getBridge().getWebView().post(() -> getBridge().getWebView()
                 .evaluateJavascript(script, null));
+    }
+
+    private void dispatchWidgetAction() {
+        if (getBridge() == null || getBridge().getWebView() == null) return;
+        getBridge().getWebView().post(() -> getBridge().getWebView()
+                .evaluateJavascript("window.dispatchEvent(new Event('musicwidgetaction'));", null));
     }
 }
