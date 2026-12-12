@@ -521,6 +521,13 @@ h1{
 .tab-setting-row{display:flex;align-items:center;gap:10px;padding:8px 2px;font-size:13px}
 .tab-setting-row input{width:18px;height:18px;accent-color:var(--accent)}
 .settings-feedback{min-height:16px;margin-top:8px;color:var(--muted);font-size:11px}
+.equalizer-bands{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 14px;margin-top:10px}
+.eq-band{display:grid;grid-template-columns:1fr auto;align-items:center;gap:2px 8px;font-size:11px;color:var(--text)}
+.eq-band output{color:var(--muted);font-variant-numeric:tabular-nums}.eq-band input{grid-column:1/-1;width:100%;margin:0;accent-color:var(--accent)}
+.custom-theme-editor{margin-top:16px;padding:14px;border:1px solid var(--border);border-radius:13px;background:var(--item)}
+.custom-theme-editor h4{margin:0 0 4px;font-size:13px}.custom-theme-editor .settings-note{margin-bottom:8px}
+.theme-color-row{display:flex;align-items:center;justify-content:space-between;padding:7px 0;font-size:12px}
+.theme-color-row input{width:48px;height:30px;padding:1px;border:1px solid var(--border);border-radius:6px;background:var(--panel)}
 
 .nav-button{
     flex:1;
@@ -535,11 +542,91 @@ h1{
 }
 
 .nav-button.active{color:var(--accent)}
+#player.repeat-mode #shuffle,#player.repeat-mode #repeat{display:none!important}
 
 /* YouTube 탭 */
 #youtubeView{
     padding:12px 16px 28px;
 }
+
+/* 가로 거치용 시계·음악 화면 */
+#app.dock-mode{max-width:none;height:100dvh;min-height:0;padding:0;overflow:hidden}
+#dockView{position:relative;width:100%;height:calc(100dvh - 145px);min-height:250px;overflow:hidden;background:var(--bg);isolation:isolate}
+.dock-stage{position:absolute;inset:0;overflow:hidden;background:var(--bg);touch-action:pan-y}
+.dock-clock{position:absolute;left:var(--clock-x,50%);top:var(--clock-y,30%);transform:translate(-50%,-50%);font-size:clamp(48px,var(--clock-size,20vw),260px);font-weight:250;letter-spacing:-.06em;font-variant-numeric:tabular-nums;white-space:nowrap;line-height:1;color:var(--text);text-shadow:0 4px 32px color-mix(in srgb,var(--accent) 25%,transparent)}
+.dock-date{position:absolute;left:var(--clock-x,50%);top:calc(var(--clock-y,30%) + var(--date-offset,12vw));transform:translateX(-50%);font-size:clamp(12px,2.2vw,24px);letter-spacing:.12em;color:var(--muted);white-space:nowrap}
+#navbar.dock-navbar{width:100%;max-width:none;border-radius:0}
+.dock-music{position:absolute;left:var(--music-x,50%);top:var(--music-y,72%);width:min(var(--music-width,82vw),1100px);min-height:88px;transform:translate(-50%,-50%) scale(var(--music-scale,1));transform-origin:center;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px 20px;padding:18px 22px;border:1px solid var(--border);border-radius:18px;background:color-mix(in srgb,var(--panel) 92%,transparent);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 14px 55px #0003}
+.dock-track-info{min-width:0}.dock-track-label{font-size:11px;color:var(--accent);font-weight:700;letter-spacing:.15em;text-transform:uppercase}.dock-track-title{margin-top:5px;font-size:clamp(16px,2.4vw,28px);font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.dock-track-subtitle{margin-top:3px;font-size:clamp(11px,1.3vw,16px);color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dock-controls{grid-column:2;grid-row:1;display:flex;align-items:center;justify-content:center;gap:clamp(8px,1.5vw,20px)}.dock-controls button{width:clamp(40px,5vw,62px);height:clamp(40px,5vw,62px);display:grid;place-items:center;border-radius:50%;background:var(--item);color:var(--text)}.dock-controls button svg{width:55%;height:55%;stroke-width:2.6}.dock-controls #dockPlay{width:clamp(52px,6.5vw,78px);height:clamp(52px,6.5vw,78px);background:var(--accent);color:var(--accent-contrast)}
+.dock-progress-wrap{grid-column:1/-1;display:grid;grid-template-columns:auto minmax(40px,1fr) auto;align-items:center;gap:10px;color:var(--muted);font-size:clamp(11px,1.2vw,15px);font-variant-numeric:tabular-nums}.dock-progress-wrap input{width:100%;margin:0;accent-color:var(--accent)}
+.dock-tools{position:absolute;z-index:3;top:12px;right:12px;display:flex;gap:8px}.dock-tools button{display:grid;place-items:center;min-width:44px;height:44px;padding:0 12px;border:1px solid var(--border);border-radius:12px;background:var(--panel);color:var(--text);font-size:13px}
+.dock-customizer{position:absolute;z-index:4;top:64px;right:12px;width:min(380px,calc(100% - 24px));max-height:calc(100% - 76px);overflow:auto;padding:16px;border:1px solid var(--border);border-radius:16px;background:var(--panel);box-shadow:0 15px 50px #0008}.dock-customizer.hidden{display:none}.dock-customizer h2{font-size:17px;margin:0 0 12px}.dock-presets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.dock-preset{min-height:48px;padding:8px;border:1px solid var(--border);border-radius:10px;background:var(--item);text-align:left;font-size:12px}.dock-preset.active{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}.dock-customizer h3{margin:16px 0 7px;font-size:13px}.dock-control{display:grid;grid-template-columns:1fr auto;align-items:center;gap:3px 10px;margin-top:10px;font-size:12px}.dock-control output{color:var(--muted);font-variant-numeric:tabular-nums}.dock-control input,.dock-control select{grid-column:1/-1;width:100%;accent-color:var(--accent)}.dock-control select{padding:8px;border:1px solid var(--border);border-radius:8px;background:var(--item);color:var(--text)}.dock-hold-hint{position:absolute;z-index:2;left:50%;bottom:12px;transform:translateX(-50%);padding:8px 12px;border-radius:20px;background:#0009;color:#fff;font-size:12px;opacity:0;pointer-events:none;transition:opacity .2s;white-space:nowrap}.dock-hold-hint.visible{opacity:1}
+#dockView[data-preset="split"] .dock-stage{background:linear-gradient(100deg,var(--bg) 0 48%,color-mix(in srgb,var(--accent) 13%,var(--bg)) 48% 100%)}
+#dockView[data-preset="neon"] .dock-stage{background:radial-gradient(ellipse at center,color-mix(in srgb,var(--accent) 18%,var(--bg)),var(--bg) 68%)}
+#dockView[data-preset="card"] .dock-stage{background:linear-gradient(145deg,var(--bg),color-mix(in srgb,var(--panel) 80%,var(--accent)))}
+#dockView[data-preset="minimal"] .dock-stage{background:var(--bg)}
+#dockView[data-preset="neon"] .dock-music{border-color:var(--accent);box-shadow:0 0 32px color-mix(in srgb,var(--accent) 22%,transparent)}
+#dockView[data-preset="minimal"] .dock-music{background:transparent;border-color:transparent;box-shadow:none;backdrop-filter:none}
+#dockView[data-preset="capsule"] .dock-music{border-radius:100px}
+#dockView[data-preset="vertical"] .dock-music{grid-template-columns:1fr;justify-items:center;text-align:center;border-radius:28px}
+#dockView[data-preset="vertical"] .dock-controls{grid-column:1;grid-row:auto}
+#dockView[data-preset="vertical"] .dock-progress-wrap{width:100%}
+#dockStage[data-bar-style="card"] .dock-music{border-radius:24px}
+#dockStage[data-bar-style="capsule"] .dock-music{border-radius:100px}
+#dockStage[data-bar-style="vertical"] .dock-music{grid-template-columns:1fr;justify-items:center;text-align:center;border-radius:28px}
+#dockStage[data-bar-style="vertical"] .dock-controls{grid-column:1;grid-row:auto}
+#dockStage[data-bar-style="vertical"] .dock-progress-wrap{width:100%}
+#dockStage[data-bar-style="minimal"] .dock-music{background:transparent;border-color:transparent;box-shadow:none;backdrop-filter:none}
+#app.dock-fullscreen #dockView{position:fixed;inset:0;width:100vw;height:100dvh;z-index:40}
+#app.dock-fullscreen #navbar{display:none}
+#app.dock-fullscreen .dock-tools{display:none}
+@media(max-width:600px){#dockView{height:calc(100dvh - 140px)}.dock-music{grid-template-columns:1fr;justify-items:center;text-align:center;gap:10px;padding:16px}.dock-controls{grid-column:1;grid-row:auto}.dock-progress-wrap{grid-column:1}.dock-track-title{max-width:76vw}.dock-track-subtitle{max-width:76vw}}
+
+/* 독립 편집 가능한 홈 화면형 위젯 */
+.dock-widget{position:absolute;left:var(--widget-x,50%);top:var(--widget-y,50%);z-index:1;display:grid;place-items:center;width:max-content;min-width:34px;min-height:34px;max-width:92vw;color:var(--text);font-family:var(--widget-font,inherit);font-size:clamp(15px,2vw,30px);text-align:center;transform:translate(-50%,-50%) scale(var(--widget-width,1),var(--widget-height,1));transform-origin:center;overflow:visible}
+.dock-widget[hidden]{display:none!important}
+.dock-widget[data-style="glass"]{padding:12px 18px;border:1px solid var(--border);border-radius:18px;background:color-mix(in srgb,var(--panel) 82%,transparent);backdrop-filter:blur(15px)}
+.dock-widget[data-style="filled"]{padding:12px 18px;border-radius:16px;background:var(--accent);color:var(--accent-contrast)}
+.dock-widget[data-style="outline"]{padding:10px 16px;border:2px solid currentColor;border-radius:14px}
+.dock-widget[data-style="pill"]{padding:10px 18px;border:1px solid var(--border);border-radius:999px;background:var(--panel)}
+.dock-widget[data-custom-color="true"],.dock-widget[data-custom-color="true"] *{color:inherit!important}
+.dock-widget[data-dock-widget="clock"]{font-size:clamp(68px,18vw,270px);letter-spacing:-.06em;font-variant-numeric:tabular-nums;white-space:nowrap;line-height:1;text-shadow:0 4px 32px color-mix(in srgb,var(--accent) 25%,transparent)}
+.dock-clock{position:static;left:auto;top:auto;transform:none;font-size:inherit;font-weight:250;color:inherit}
+.dock-widget[data-clock-style="thin"] .dock-clock{font-weight:200;letter-spacing:.01em}
+.dock-widget[data-clock-style="bold"] .dock-clock{font-weight:800;letter-spacing:-.07em}
+.dock-widget[data-clock-style="serif"] .dock-clock{font-weight:500;letter-spacing:-.04em}
+.dock-widget[data-clock-style="outline"] .dock-clock{-webkit-text-stroke:2px currentColor;-webkit-text-fill-color:transparent;color:transparent;text-shadow:none}
+.dock-widget[data-dock-widget="date"]{font-size:clamp(14px,2.4vw,28px);letter-spacing:.1em;color:var(--muted);white-space:nowrap}
+.dock-widget[data-dock-widget="date"] .dock-date{position:static;left:auto;top:auto;transform:none;font-size:inherit;letter-spacing:inherit;color:inherit}
+.dock-widget[data-dock-widget="label"]{font-size:clamp(11px,1.4vw,18px);font-weight:750;letter-spacing:.18em;color:var(--accent);white-space:nowrap}
+.dock-widget[data-dock-widget="title"]{font-size:clamp(20px,3vw,42px);font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dock-widget[data-dock-widget="subtitle"]{font-size:clamp(13px,1.8vw,24px);color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dock-widget[data-dock-widget="elapsed"],.dock-widget[data-dock-widget="duration"]{font-size:clamp(14px,1.8vw,24px);font-variant-numeric:tabular-nums;white-space:nowrap}
+.dock-widget[data-dock-widget="progress"]{width:clamp(150px,36vw,720px);height:42px}.dock-widget[data-dock-widget="progress"] input{width:100%;margin:0;accent-color:var(--accent);cursor:pointer}
+.dock-widget[data-dock-widget="prev"] button,.dock-widget[data-dock-widget="next"] button,.dock-widget[data-dock-widget="play"] button{display:grid;place-items:center;width:clamp(52px,6vw,88px);height:clamp(52px,6vw,88px);padding:14px;border-radius:50%;background:var(--item);color:var(--text)}
+.dock-widget[data-dock-widget="play"] button{width:clamp(68px,8vw,116px);height:clamp(68px,8vw,116px);padding:18px;background:var(--accent);color:var(--accent-contrast)}
+.dock-widget[data-dock-widget="prev"] svg,.dock-widget[data-dock-widget="next"] svg,.dock-widget[data-dock-widget="play"] svg{width:100%;height:100%;stroke-width:2.7}
+.dock-widget[data-style="filled"] button{background:var(--accent);color:var(--accent-contrast)}
+.dock-widget[data-style="outline"] button{border:2px solid currentColor;background:transparent}
+.dock-widget[data-style="pill"] button{border-radius:24px}
+.dock-stage.editing .dock-widget{outline:1px dashed color-mix(in srgb,var(--accent) 70%,transparent);outline-offset:5px;touch-action:none;cursor:move;user-select:none}
+.dock-stage.editing .dock-widget.selected{z-index:2;outline:2px solid var(--accent);outline-offset:5px}
+.dock-stage.editing .dock-widget.selected .dock-resize-handle-x,.dock-stage.editing .dock-widget.selected .dock-resize-handle-y{display:block;position:absolute;width:20px;height:20px;border:3px solid var(--panel);border-radius:50%;background:var(--accent);box-shadow:0 1px 6px #0008;touch-action:none}
+.dock-stage.editing .dock-widget.selected .dock-resize-handle-x{right:-17px;top:50%;transform:translate(50%,-50%);cursor:ew-resize}
+.dock-stage.editing .dock-widget.selected .dock-resize-handle-y{left:50%;bottom:-17px;transform:translate(-50%,50%);cursor:ns-resize}
+.dock-resize-handle-x,.dock-resize-handle-y{display:none}
+.dock-properties-button{display:none!important}.dock-properties-button.visible{display:grid!important}
+.dock-stage.editing{background-image:linear-gradient(to right,transparent calc(100% - 1px),color-mix(in srgb,var(--accent) 19%,transparent) calc(100% - 1px)),linear-gradient(to bottom,transparent calc(100% - 1px),color-mix(in srgb,var(--accent) 19%,transparent) calc(100% - 1px));background-size:4.166667% 8.333333%}
+.dock-tools{z-index:5}
+.dock-customizer{position:absolute;z-index:6;inset:auto 0 0;width:100%;max-height:min(48dvh,410px);overflow:auto;padding:10px max(12px,env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));border:1px solid var(--border);border-bottom:0;border-radius:20px 20px 0 0;background:color-mix(in srgb,var(--panel) 96%,transparent);backdrop-filter:blur(18px);box-shadow:0 -12px 45px #0008}
+.dock-editor-header{display:flex;align-items:center;justify-content:space-between;gap:12px}.dock-editor-header h2{margin:0;font-size:16px}.dock-editor-header p{margin:3px 0 0;color:var(--muted);font-size:11px}.dock-editor-header button,.dock-editor-footer button{padding:9px 14px;border-radius:10px;background:var(--accent);color:var(--accent-contrast);font-weight:700;white-space:nowrap}
+.dock-editor-section{margin-top:10px}.dock-editor-section h3{margin:0 0 5px;font-size:11px;color:var(--muted)}.dock-presets,.dock-components{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;padding:2px 0}.dock-presets::-webkit-scrollbar,.dock-components::-webkit-scrollbar{display:none}.dock-preset{flex:0 0 160px;min-height:42px;padding:7px 9px;border:1px solid var(--border);border-radius:10px;background:var(--item);color:var(--text);text-align:left;font-size:11px;line-height:1.3}.dock-preset.active,.dock-component.active{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.dock-component{flex:0 0 auto;min-height:36px;padding:7px 10px;border:1px solid var(--border);border-radius:10px;background:var(--item);color:var(--text);font-size:11px}.dock-inspector{margin-top:9px;padding-top:8px;border-top:1px solid var(--border)}.dock-inspector-heading{display:flex;align-items:center;justify-content:space-between;font-size:12px}.dock-inspector-heading label{display:flex;align-items:center;gap:6px;color:var(--muted)}.dock-inspector-heading input{accent-color:var(--accent)}.dock-editor-controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px 12px}.dock-control{min-width:0;display:grid;grid-template-columns:1fr auto;align-items:center;gap:1px 6px;margin-top:5px;font-size:10px}.dock-control output{color:var(--muted);font-variant-numeric:tabular-nums}.dock-control input,.dock-control select{grid-column:1/-1;width:100%;min-width:0;accent-color:var(--accent)}.dock-control select{padding:5px 7px;border:1px solid var(--border);border-radius:7px;background:var(--item);color:var(--text);font-size:11px}.dock-editor-footer{display:flex;justify-content:space-between;gap:8px;margin-top:8px}.dock-editor-footer button{padding:7px 10px;font-size:11px}.dock-editor-footer button:last-child{background:var(--item);color:var(--text)}
+.dock-component.is-hidden{opacity:.55;text-decoration:line-through}
+.dock-color-control>div{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between}.dock-color-control>div label{display:flex;align-items:center;gap:4px}.dock-color-control input[type="color"]{width:45px;height:28px;padding:1px;border:1px solid var(--border);border-radius:6px;background:var(--item)}
+.dock-hold-hint.visible{animation:dock-hint 2.8s ease forwards}@keyframes dock-hint{0%,75%{opacity:1}100%{opacity:0}}
+@media(max-width:600px){.dock-editor-controls{grid-template-columns:repeat(2,minmax(0,1fr))}.dock-customizer{max-height:54dvh}}
 
 #app.youtube-mode{padding-bottom:95px}
 
@@ -821,6 +908,43 @@ button:disabled{
         <div id="youtubeResults"></div>
     </section>
 
+    <section id="dockView" class="hidden" aria-label="가로 거치 화면" data-preset="classic">
+        <div id="dockStage" class="dock-stage">
+            <div class="dock-widget" data-dock-widget="clock"><div id="dockClock" class="dock-clock">00:00</div><span class="dock-resize-handle-x" aria-hidden="true"></span><span class="dock-resize-handle-y" aria-hidden="true"></span></div>
+            <div class="dock-widget" data-dock-widget="date"><div id="dockDate" class="dock-date"></div><span class="dock-resize-handle-x" aria-hidden="true"></span><span class="dock-resize-handle-y" aria-hidden="true"></span></div>
+            <div class="dock-widget" data-dock-widget="label"><div id="dockLabel" class="dock-track-label">NOW PLAYING</div><span class="dock-resize-handle-x" aria-hidden="true"></span><span class="dock-resize-handle-y" aria-hidden="true"></span></div>
+            <div class="dock-widget" data-dock-widget="title"><div id="dockTitle" class="dock-track-title">재생 중인 음악이 없습니다</div><span class="dock-resize-handle-x" aria-hidden="true"></span><span class="dock-resize-handle-y" aria-hidden="true"></span></div>
+            <div class="dock-widget" data-dock-widget="subtitle"><div id="dockSubtitle" class="dock-track-subtitle">음악을 선택하면 여기에 표시됩니다</div><span class="dock-resize-handle-x" aria-hidden="true"></span><span class="dock-resize-handle-y" aria-hidden="true"></span></div>
+            <div class="dock-widget" data-dock-widget="prev"><button id="dockPrev" aria-label="이전 곡" title="이전 곡"><svg viewBox="0 0 24 24"><path d="M6 5v14"/><path d="m18 6-9 6 9 6z"/></svg></button><span class="dock-resize-handle-x" aria-hidden="true"></span><span class="dock-resize-handle-y" aria-hidden="true"></span></div>
+            <div class="dock-widget" data-dock-widget="play"><button id="dockPlay" aria-label="재생" title="재생"><svg viewBox="0 0 24 24"><path d="M7 5v14l12-7z"/></svg></button><span class="dock-resize-handle-x" aria-hidden="true"></span><span class="dock-resize-handle-y" aria-hidden="true"></span></div>
+            <div class="dock-widget" data-dock-widget="next"><button id="dockNext" aria-label="다음 곡" title="다음 곡"><svg viewBox="0 0 24 24"><path d="M18 5v14"/><path d="m6 6 9 6-9 6z"/></svg></button><span class="dock-resize-handle-x" aria-hidden="true"></span><span class="dock-resize-handle-y" aria-hidden="true"></span></div>
+            <div class="dock-widget" data-dock-widget="elapsed"><span id="dockNow">0:00</span><span class="dock-resize-handle-x" aria-hidden="true"></span><span class="dock-resize-handle-y" aria-hidden="true"></span></div>
+            <div class="dock-widget" data-dock-widget="progress"><input id="dockRange" type="range" min="0" max="0" value="0" aria-label="재생 위치"><span class="dock-resize-handle-x" aria-hidden="true"></span><span class="dock-resize-handle-y" aria-hidden="true"></span></div>
+            <div class="dock-widget" data-dock-widget="duration"><span id="dockDuration">0:00</span><span class="dock-resize-handle-x" aria-hidden="true"></span><span class="dock-resize-handle-y" aria-hidden="true"></span></div>
+            <div class="dock-tools"><button id="dockCustomizeToggle" aria-expanded="false">화면 꾸미기</button><button id="dockPropertiesToggle" class="dock-properties-button" aria-expanded="false">위젯 설정</button><button id="dockFullscreen" aria-pressed="false">전체 화면</button></div>
+            <div id="dockCustomizer" class="dock-customizer hidden" role="dialog" aria-label="화면 위젯 편집">
+                <div class="dock-editor-header"><div><h2>화면 위젯 설정</h2><p>이동은 화면에서 직접, 폭과 높이는 각각 조절할 수 있어요.</p></div><button id="dockEditorDone">닫기</button></div>
+                <div class="dock-editor-section"><h3>레이아웃 프리셋</h3><div id="dockPresets" class="dock-presets"></div></div>
+                <div class="dock-editor-section"><h3>화면 요소</h3><div id="dockComponents" class="dock-components"></div></div>
+                <div id="dockInspector" class="dock-inspector">
+                    <div class="dock-inspector-heading"><strong id="dockSelectedName">시계를 선택하세요</strong><label><input id="dockWidgetVisible" type="checkbox" checked> 표시</label></div>
+                    <div class="dock-editor-controls">
+                        <label class="dock-control">가로 위치 <output id="widgetXValue"></output><input id="widgetX" type="range" min="0" max="100"></label>
+                        <label class="dock-control">세로 위치 <output id="widgetYValue"></output><input id="widgetY" type="range" min="0" max="100"></label>
+                        <label class="dock-control">너비 <output id="widgetWidthValue"></output><input id="widgetWidth" type="range" min="50" max="260"></label>
+                        <label class="dock-control">높이 <output id="widgetHeightValue"></output><input id="widgetHeight" type="range" min="50" max="260"></label>
+                        <label class="dock-control">폰트<select id="widgetFont"><option value="system">시스템</option><option value="rounded">둥근 글꼴</option><option value="serif">명조</option><option value="mono">고정폭</option><option value="display">디스플레이</option></select></label>
+                        <div class="dock-control dock-color-control"><label for="widgetColor">글자색</label><div><label><input id="dockWidgetUseTheme" type="checkbox" checked> 테마</label><input id="widgetColor" type="color" aria-label="위젯 색상"></div></div>
+                        <label class="dock-control">모양<select id="widgetStyle"><option value="plain">기본</option><option value="glass">글래스</option><option value="filled">채움</option><option value="outline">테두리</option><option value="pill">캡슐</option></select></label>
+                        <label class="dock-control" id="clockStyleControl">시계 스타일<select id="widgetClockStyle"><option value="digital">디지털</option><option value="thin">얇게</option><option value="bold">굵게</option><option value="serif">명조 시계</option><option value="outline">윤곽 시계</option></select></label>
+                    </div>
+                    <div class="dock-editor-footer"><button id="dockDeleteWidget">선택 요소 숨기기</button><button id="dockResetLayout">프리셋으로 되돌리기</button></div>
+                </div>
+            </div>
+            <div id="dockHoldHint" class="dock-hold-hint">화면을 3초간 길게 눌러 전체 화면 종료</div>
+        </div>
+    </section>
+
     <section id="settingsPanel" class="settings-panel hidden" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
         <div class="settings-sheet">
             <div class="settings-header">
@@ -830,10 +954,29 @@ button:disabled{
                 </button>
             </div>
 
+            <section class="settings-group" aria-labelledby="equalizerHeading">
+                <h3 id="equalizerHeading">이퀄라이저</h3>
+                <p class="settings-note">일반·반복·즐겨찾기 탭의 로컬 음악에 적용됩니다.</p>
+                <label class="tab-setting-row"><input id="equalizerEnabled" type="checkbox">이퀄라이저 사용</label>
+                <label class="dock-control">프리셋<select id="equalizerPreset">
+                    <option value="flat">Flat</option><option value="bass">Bass Boost</option><option value="treble">Treble</option><option value="vocal">Vocal</option><option value="rock">Rock</option><option value="pop">Pop</option><option value="classical">Classical</option><option value="custom">사용자 지정</option>
+                </select></label>
+                <div id="equalizerBands" class="equalizer-bands" aria-label="10밴드 이퀄라이저"></div>
+                <div id="equalizerFeedback" class="settings-feedback" aria-live="polite"></div>
+            </section>
+
             <section class="settings-group" aria-labelledby="themeHeading">
                 <h3 id="themeHeading">테마</h3>
                 <p class="settings-note">앱과 음악 위젯에 함께 적용됩니다.</p>
                 <div id="themeOptions" class="theme-grid"></div>
+                <div class="custom-theme-editor">
+                    <h4>사용자 지정 테마</h4>
+                    <p class="settings-note">배경색, 글자색, 선택된 탭 등에 쓰이는 강조색을 직접 정합니다.</p>
+                    <label class="theme-color-row">배경색<input id="themeBgColor" type="color" value="#101010"></label>
+                    <label class="theme-color-row">글자색<input id="themeTextColor" type="color" value="#f5f5f7"></label>
+                    <label class="theme-color-row">강조색<input id="themeAccentColor" type="color" value="#ff4058"></label>
+                    <button id="themeCustomApply" class="settings-action">사용자 지정 테마 적용</button>
+                </div>
             </section>
 
             <section class="settings-group" aria-labelledby="permissionHeading">
@@ -853,6 +996,7 @@ button:disabled{
                     <label class="tab-setting-row"><input type="checkbox" data-tab-setting="repeat">반복 모드</label>
                     <label class="tab-setting-row"><input type="checkbox" data-tab-setting="favorites">즐겨찾기</label>
                     <label class="tab-setting-row"><input type="checkbox" data-tab-setting="youtube">YouTube</label>
+                    <label class="tab-setting-row"><input type="checkbox" data-tab-setting="dock">시계·음악</label>
                 </div>
                 <div id="tabFeedback" class="settings-feedback" aria-live="polite"></div>
             </section>
@@ -913,7 +1057,7 @@ button:disabled{
             </svg>
         </button>
 
-        <button id="repeat" aria-label="목록 반복" title="목록 반복">
+        <button id="repeat" aria-label="한 곡 반복" title="한 곡 반복">
             <svg viewBox="0 0 24 24">
                 <path d="M17 2l4 4-4 4"/>
                 <path d="M3 11V9a3 3 0 0 1 3-3h15"/>
@@ -970,6 +1114,10 @@ button:disabled{
         </svg>
         <span>YouTube</span>
     </button>
+    <button class="nav-button" id="dockTab">
+        <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 9h.01M11 9h.01M15 9h.01M7 13h10"/></svg>
+        <span>시계·음악</span>
+    </button>
 </nav>
 
 <audio id="audio" preload="metadata"></audio>
@@ -999,6 +1147,12 @@ const now = document.getElementById("now");
 const duration = document.getElementById("duration");
 const speedValue = document.getElementById("speedValue");
 const youtubeView = document.getElementById("youtubeView");
+const dockView = document.getElementById("dockView");
+const dockStage = document.getElementById("dockStage");
+const dockClock = document.getElementById("dockClock");
+const dockTitle = document.getElementById("dockTitle");
+const dockSubtitle = document.getElementById("dockSubtitle");
+const dockRange = document.getElementById("dockRange");
 const youtubeSearch = document.getElementById("youtubeSearch");
 const youtubeApiKey = document.getElementById("youtubeApiKey");
 const youtubeStatus = document.getElementById("youtubeStatus");
@@ -1027,19 +1181,20 @@ let mode = "playlist";
 let currentTab = "playlist";
 let index = -1;
 let shuffle = false;
-let repeatMode = 0; // 0: Off, 1: Loop List
+let repeatMode = 0; // 0: Off, 1: Repeat the current track
 let selectedSubfolder = "ALL";
 let speed = 1.0;
 
 const MIN_SPEED = 0.25;
 const MAX_SPEED = 3.0;
 const SPEED_STEP = 0.05;
-const TAB_ORDER = ["playlist", "repeat", "favorites", "youtube"];
+const TAB_ORDER = ["playlist", "repeat", "favorites", "youtube", "dock"];
 const TAB_IDS = {
     playlist: "playlistTab",
     repeat: "repeatTab",
     favorites: "favoritesTab",
-    youtube: "youtubeTab"
+    youtube: "youtubeTab",
+    dock: "dockTab"
 };
 let visibleTabs = [...TAB_ORDER];
 
@@ -1071,6 +1226,8 @@ const THEMES = [
     defineTheme("paper", "Paper", "#f3f4f8", "#ffffff", "#e7e9ef", "#d4d7e1", "#191b25", "#636879", "#5059c9", "#ffffff", "light"),
     defineTheme("sand", "Sand", "#f5f0e7", "#fffaf2", "#ede3d3", "#d8cbb7", "#2c261e", "#776b5b", "#987044", "#ffffff", "light"),
     defineTheme("arctic", "Arctic", "#eef5f8", "#ffffff", "#e5eef3", "#c9dbe4", "#17232b", "#5c6e79", "#087fa8", "#ffffff", "light")
+    ,defineTheme("black-white", "Black / White", "#000000", "#080808", "#151515", "#333333", "#ffffff", "#c8c8c8", "#ffffff", "#000000")
+    ,defineTheme("white-black", "White / Black", "#ffffff", "#ffffff", "#f3f3f3", "#d0d0d0", "#000000", "#444444", "#000000", "#ffffff", "light")
 ];
 
 let currentURL = null;
@@ -1078,8 +1235,147 @@ let activeSong = null;
 const audioExtensions = [".mp3", ".wav", ".ogg", ".m4a", ".aac", ".opus", ".flac"];
 
 // 아이콘
-const iconPlay = `<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>`;
-const iconPause = `<svg viewBox="0 0 24 24"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>`;
+const iconPlay = `<svg viewBox="0 0 24 24"><path d="M6 4.8a1 1 0 0 1 1.52-.85l12.2 7.2a1 1 0 0 1 0 1.7l-12.2 7.2A1 1 0 0 1 6 19.2z"/></svg>`;
+const iconPause = `<svg viewBox="0 0 24 24"><path d="M6 5h4.5v14H6zM13.5 5H18v14h-4.5z"/></svg>`;
+
+const EQ_BANDS = [31,62,125,250,500,1000,2000,4000,8000,16000];
+const EQ_LABELS = ["31 Hz","62 Hz","125 Hz","250 Hz","500 Hz","1 kHz","2 kHz","4 kHz","8 kHz","16 kHz"];
+const EQ_PRESETS = {
+    flat:[0,0,0,0,0,0,0,0,0,0],
+    bass:[7,6,5,3,1,0,0,0,0,0],
+    treble:[0,0,0,0,0,1,3,5,7,7],
+    vocal:[-3,-2,0,2,4,4,2,0,-2,-3],
+    rock:[5,4,2,-1,-2,1,4,5,5,4],
+    pop:[-1,2,4,4,1,-1,-1,2,3,3],
+    classical:[4,3,2,1,-1,-1,0,2,3,4]
+};
+let equalizerEnabled = false;
+let equalizerPreset = "flat";
+let equalizerGains = [...EQ_PRESETS.flat];
+let audioContext = null;
+let audioSourceNode = null;
+let audioEqFilters = [];
+let audioGraphReady = false;
+
+function ensureAudioGraph() {
+    if (audioSourceNode) return audioGraphReady;
+    const AudioContextType = window.AudioContext || window.webkitAudioContext;
+    if (!AudioContextType) return false;
+    try {
+        audioContext = new AudioContextType();
+        audioSourceNode = audioContext.createMediaElementSource(audio);
+        let previousNode = audioSourceNode;
+        audioEqFilters = EQ_BANDS.map(frequency => {
+            const filter = audioContext.createBiquadFilter();
+            filter.type = "peaking";
+            filter.frequency.value = frequency;
+            filter.Q.value = 1.4;
+            previousNode.connect(filter);
+            previousNode = filter;
+            return filter;
+        });
+        previousNode.connect(audioContext.destination);
+        audioGraphReady = true;
+        applyEqualizerGains();
+        return true;
+    } catch (error) {
+        console.warn("이퀄라이저 오디오 연결 실패:", error);
+        try {
+            audioSourceNode?.disconnect();
+            audioSourceNode?.connect(audioContext.destination);
+        } catch (_) {}
+        audioGraphReady = false;
+        audioEqFilters = [];
+        return false;
+    }
+}
+
+function activateAudioGraph() {
+    if (!ensureAudioGraph()) return false;
+    if (audioContext.state === "suspended") audioContext.resume().catch(error => console.warn("오디오 재개 실패:", error));
+    return true;
+}
+
+function applyEqualizerGains() {
+    if (!audioGraphReady) return;
+    audioEqFilters.forEach((filter,index) => {
+        const gain = equalizerEnabled ? equalizerGains[index] : 0;
+        filter.gain.setTargetAtTime(gain,audioContext.currentTime,.025);
+    });
+}
+
+function saveEqualizerSettings() {
+    localStorage.setItem("music_equalizer",JSON.stringify({enabled:equalizerEnabled,preset:equalizerPreset,gains:equalizerGains}));
+}
+
+function applyEqualizerPreset(preset) {
+    equalizerPreset = EQ_PRESETS[preset] ? preset : "custom";
+    if (EQ_PRESETS[preset]) equalizerGains = [...EQ_PRESETS[preset]];
+    document.getElementById("equalizerPreset").value = equalizerPreset;
+    document.querySelectorAll("[data-eq-band]").forEach(input => {
+        const index = Number(input.dataset.eqBand);
+        input.value = equalizerGains[index];
+        input.parentElement.querySelector("output").textContent = `${Number(equalizerGains[index]).toFixed(1)} dB`;
+    });
+    applyEqualizerGains();
+    saveEqualizerSettings();
+}
+
+function initializeEqualizer() {
+    try {
+        const saved = JSON.parse(localStorage.getItem("music_equalizer") || "null");
+        if (saved && typeof saved === "object") {
+            equalizerEnabled = saved.enabled === true;
+            equalizerPreset = EQ_PRESETS[saved.preset] ? saved.preset : "custom";
+            if (Array.isArray(saved.gains) && saved.gains.length === EQ_BANDS.length) {
+                equalizerGains = saved.gains.map(value => Math.max(-12,Math.min(12,Number(value)||0)));
+            } else if (EQ_PRESETS[equalizerPreset]) equalizerGains = [...EQ_PRESETS[equalizerPreset]];
+        }
+    } catch (_) {}
+    const container = document.getElementById("equalizerBands");
+    container.replaceChildren();
+    EQ_BANDS.forEach((frequency,index) => {
+        const label = document.createElement("label");
+        label.className = "eq-band";
+        label.innerHTML = `<span>${EQ_LABELS[index]}</span><output>${equalizerGains[index].toFixed(1)} dB</output><input type="range" min="-12" max="12" step="0.5" value="${equalizerGains[index]}" data-eq-band="${index}" aria-label="${EQ_LABELS[index]} 이퀄라이저">`;
+        const slider = label.querySelector("input");
+        slider.oninput = () => {
+            equalizerGains[index] = Number(slider.value);
+            label.querySelector("output").textContent = `${equalizerGains[index].toFixed(1)} dB`;
+            equalizerPreset = "custom";
+            document.getElementById("equalizerPreset").value = "custom";
+            applyEqualizerGains();
+            saveEqualizerSettings();
+        };
+        container.appendChild(label);
+    });
+    document.getElementById("equalizerEnabled").checked = equalizerEnabled;
+    document.getElementById("equalizerPreset").value = equalizerPreset;
+    document.getElementById("equalizerEnabled").onchange = event => {
+        equalizerEnabled = event.target.checked;
+        applyEqualizerGains();
+        saveEqualizerSettings();
+        document.getElementById("equalizerFeedback").textContent = equalizerEnabled && !ensureAudioGraph()
+            ? "이 기기에서는 Web Audio 이퀄라이저를 사용할 수 없습니다."
+            : equalizerEnabled ? "이퀄라이저가 켜졌습니다." : "이퀄라이저가 꺼졌습니다.";
+    };
+    document.getElementById("equalizerPreset").onchange = event => applyEqualizerPreset(event.target.value);
+}
+
+function playAudio() {
+    activateAudioGraph();
+    return audio.play().catch(showPlaybackError);
+}
+
+function syncNotificationModes() {
+    const mediaSession = window.Capacitor?.Plugins?.MediaSession;
+    if (!isCapacitor || window.Capacitor?.getPlatform?.() !== "android" || !mediaSession?.setNotificationModes) return;
+    mediaSession.setNotificationModes({
+        shuffleEnabled: shuffle,
+        repeatEnabled: repeatMode === 1 || mode === "repeat",
+        controlsVisible: currentTab !== "youtube" && mode !== "repeat"
+    }).catch(error => console.warn("알림창 재생 모드 갱신 실패:", error));
+}
 
 // =========================================================
 // 1. 초기화 및 백그라운드/미디어세션 플러그인 설정
@@ -1100,7 +1396,7 @@ async function initCapacitorBridge() {
     const mediaSession = window.Capacitor.Plugins.MediaSession;
     if (mediaSession?.setActionHandler) {
         const handlers = {
-            play: () => audio.play().catch(showPlaybackError),
+            play: () => playAudio(),
             pause: () => audio.pause(),
             nexttrack: () => next(true),
             previoustrack: prev,
@@ -1117,6 +1413,10 @@ async function initCapacitorBridge() {
             },
             stop: () => audio.pause()
         };
+        if (window.Capacitor.getPlatform?.() === "android") {
+            handlers.shuffle = () => toggleShuffle();
+            handlers.repeat = () => toggleRepeat();
+        }
 
         for (const [action, handler] of Object.entries(handlers)) {
             try {
@@ -1125,6 +1425,7 @@ async function initCapacitorBridge() {
                 console.warn(`미디어 동작 등록 실패 (${action}):`, error);
             }
         }
+        await syncNotificationModes();
     }
 
     const musicWidget = window.Capacitor.Plugins.MusicWidget;
@@ -1171,7 +1472,7 @@ function runMusicWidgetAction(rawAction) {
     if (action === "next") next(true);
     if (action === "toggle") {
         if (!audio.src) playButton.click();
-        else if (audio.paused) audio.play().catch(showPlaybackError);
+        else if (audio.paused) playAudio();
         else audio.pause();
     }
     if (action === "seek" && Number.isFinite(value) && Number.isFinite(audio.duration)) {
@@ -1179,48 +1480,459 @@ function runMusicWidgetAction(rawAction) {
     }
 }
 
-function applyTheme(themeId, persist = true) {
-    const theme = THEMES.find(item => item.id === themeId) || THEMES[0];
-    const root = document.documentElement;
-    Object.entries(theme.colors).forEach(([key, value]) => {
-        const cssName = key.replace(/[A-Z]/g, letter => `-${letter.toLowerCase()}`);
-        root.style.setProperty(`--${cssName}`, value);
-    });
-    root.style.colorScheme = theme.scheme;
-    root.dataset.theme = theme.id;
-    if (persist) localStorage.setItem("music_theme", theme.id);
-    themeOptions?.querySelectorAll(".theme-option").forEach(button => {
-        button.setAttribute("aria-pressed", String(button.dataset.themeId === theme.id));
-    });
-    const widgetPlugin = window.Capacitor?.Plugins?.MusicWidget;
-    if (isCapacitor && widgetPlugin?.setTheme) {
-        widgetPlugin.setTheme({
-            panel: theme.colors.panel,
-            accent: theme.colors.accent,
-            text: theme.colors.text,
-            muted: theme.colors.muted,
-            track: theme.colors.track
-        }).catch(error => {
-            console.warn("음악 위젯 테마를 적용하지 못했습니다:", error);
-        });
+function normalizeThemeHex(value,fallback) {
+    return /^#[0-9a-f]{6}$/i.test(String(value || "")) ? value : fallback;
+}
+
+function mixThemeColors(background,foreground,amount) {
+    const bg = background.slice(1).match(/.{2}/g).map(value => parseInt(value,16));
+    const fg = foreground.slice(1).match(/.{2}/g).map(value => parseInt(value,16));
+    return "#"+bg.map((value,index)=>Math.round(value+(fg[index]-value)*amount).toString(16).padStart(2,"0")).join("");
+}
+
+function themeLuminance(hex) {
+    const rgb=hex.slice(1).match(/.{2}/g).map(value=>parseInt(value,16)/255).map(value=>value<=.03928?value/12.92:((value+.055)/1.055)**2.4);
+    return .2126*rgb[0]+.7152*rgb[1]+.0722*rgb[2];
+}
+
+function loadCustomThemeColors() {
+    try {
+        const saved=JSON.parse(localStorage.getItem("music_custom_theme")||"null");
+        if (!saved) return null;
+        return {bg:normalizeThemeHex(saved.bg,"#101010"),text:normalizeThemeHex(saved.text,"#f5f5f7"),accent:normalizeThemeHex(saved.accent,"#ff4058")};
+    } catch (_) { return null; }
+}
+
+function themeFromCustomColors(values) {
+    const bg=normalizeThemeHex(values.bg,"#101010"), textColor=normalizeThemeHex(values.text,"#f5f5f7"), accent=normalizeThemeHex(values.accent,"#ff4058");
+    const isLight=themeLuminance(bg)>.5;
+    return {id:"custom",label:"사용자 지정",scheme:isLight?"light":"dark",colors:{
+        bg,panel:mixThemeColors(bg,textColor,.055),item:mixThemeColors(bg,textColor,.105),itemActive:mixThemeColors(bg,textColor,.16),
+        border:mixThemeColors(bg,textColor,.24),text:textColor,muted:mixThemeColors(bg,textColor,.58),accent,
+        accentContrast:themeLuminance(accent)>.48?"#000000":"#ffffff",header:mixThemeColors(bg,textColor,.025),navbar:mixThemeColors(bg,textColor,.055),
+        field:mixThemeColors(bg,textColor,.105),playerSurface:mixThemeColors(bg,textColor,.055),track:mixThemeColors(bg,textColor,.24)
+    }};
+}
+
+function applyThemePalette(theme,persist=true) {
+    const root=document.documentElement;
+    Object.entries(theme.colors).forEach(([key,value])=>root.style.setProperty(`--${key.replace(/[A-Z]/g,letter=>`-${letter.toLowerCase()}`)}`,value));
+    root.style.colorScheme=theme.scheme;
+    root.dataset.theme=theme.id;
+    if (persist) localStorage.setItem("music_theme",theme.id);
+    themeOptions?.querySelectorAll(".theme-option").forEach(button=>button.setAttribute("aria-pressed",String(button.dataset.themeId===theme.id)));
+    const widgetPlugin=window.Capacitor?.Plugins?.MusicWidget;
+    if (isCapacitor && widgetPlugin?.setTheme) widgetPlugin.setTheme({panel:theme.colors.panel,accent:theme.colors.accent,text:theme.colors.text,muted:theme.colors.muted,track:theme.colors.track}).catch(error=>console.warn("음악 위젯 테마 적용 실패:",error));
+}
+
+function applyTheme(themeId,persist=true) {
+    if (themeId === "custom") {
+        const values=loadCustomThemeColors()||{
+            bg:document.getElementById("themeBgColor").value,
+            text:document.getElementById("themeTextColor").value,
+            accent:document.getElementById("themeAccentColor").value
+        };
+        document.getElementById("themeBgColor").value=values.bg;
+        document.getElementById("themeTextColor").value=values.text;
+        document.getElementById("themeAccentColor").value=values.accent;
+        applyThemePalette(themeFromCustomColors(values),persist);
+        return;
     }
+    const theme=THEMES.find(item=>item.id===themeId)||THEMES[0];
+    document.getElementById("themeBgColor").value=theme.colors.bg;
+    document.getElementById("themeTextColor").value=theme.colors.text;
+    document.getElementById("themeAccentColor").value=theme.colors.accent;
+    applyThemePalette(theme,persist);
+}
+
+function applyCustomTheme(persist=true) {
+    const values={bg:document.getElementById("themeBgColor").value,text:document.getElementById("themeTextColor").value,accent:document.getElementById("themeAccentColor").value};
+    const theme=themeFromCustomColors(values);
+    applyThemePalette(theme,persist);
+    const customButton=themeOptions?.querySelector('[data-theme-id="custom"]');
+    if (customButton) {
+        customButton.setAttribute("aria-pressed",String(true));
+        customButton.querySelector(".theme-swatch").style.setProperty("--swatch",theme.colors.accent);
+        customButton.querySelector(".theme-swatch").style.setProperty("--swatch-surface",theme.colors.panel);
+    }
+    if (persist) localStorage.setItem("music_custom_theme",JSON.stringify(values));
 }
 
 function renderThemeOptions() {
     themeOptions.replaceChildren();
-    THEMES.forEach(theme => {
+    const addOption=(id,label,colors,onClick)=>{
+        const button=document.createElement("button");
+        button.type="button";button.className="theme-option";button.dataset.themeId=id;
+        button.setAttribute("aria-pressed",String(document.documentElement.dataset.theme===id));
+        button.innerHTML='<span class="theme-swatch" aria-hidden="true"></span><span class="theme-option-name"></span>';
+        button.querySelector(".theme-swatch").style.setProperty("--swatch",colors.accent);
+        button.querySelector(".theme-swatch").style.setProperty("--swatch-surface",colors.panel);
+        button.querySelector(".theme-option-name").textContent=label;
+        button.onclick=onClick;
+        themeOptions.appendChild(button);
+    };
+    THEMES.forEach(theme=>addOption(theme.id,theme.label,theme.colors,()=>applyTheme(theme.id)));
+    const custom=themeFromCustomColors(loadCustomThemeColors()||{bg:"#101010",text:"#f5f5f7",accent:"#ff4058"});
+    addOption("custom","사용자 지정",custom.colors,()=>{
+        const saved=loadCustomThemeColors();
+        if (saved) {
+            document.getElementById("themeBgColor").value=saved.bg;
+            document.getElementById("themeTextColor").value=saved.text;
+            document.getElementById("themeAccentColor").value=saved.accent;
+        }
+        applyCustomTheme(true);
+    });
+}
+
+const DOCK_WIDGET_INFO = [
+    ["clock","시계"],["date","날짜"],["label","재생 표시"],["title","곡 이름"],["subtitle","부가 정보"],
+    ["elapsed","현재 시간"],["progress","재생 바"],["duration","전체 길이"],["prev","이전 곡"],["play","재생·일시정지"],["next","다음 곡"]
+];
+const DOCK_FONTS = {system:"system-ui,sans-serif",rounded:"ui-rounded,'Arial Rounded MT Bold',system-ui,sans-serif",serif:"Georgia,'Times New Roman',serif",mono:"ui-monospace,SFMono-Regular,monospace",display:"Impact,'Arial Narrow',sans-serif"};
+const DOCK_PRESETS = [
+    {id:"classic",name:"시네마 와이드",bg:"classic",positions:{clock:[50,28,1.05],date:[50,44,.9],label:[25,62,.8],title:[43,69,1.15],subtitle:[42,77,.9],elapsed:[20,88,.9],progress:[50,84,1],duration:[80,88,.9],prev:[40,89,1],play:[50,89,1.25],next:[60,89,1]}},
+    {id:"split",name:"듀얼 패널",bg:"split",positions:{clock:[24,38,1.05],date:[24,51,.9],label:[72,22,.85],title:[72,32,1.05],subtitle:[72,40,.85],progress:[72,53,1],elapsed:[53,64,.85],duration:[92,64,.85],prev:[63,77,1],play:[76,77,1.35],next:[89,77,1]}},
+    {id:"neon",name:"네온 스테이지",bg:"neon",positions:{clock:[50,25,1.35],date:[50,42,.95],label:[50,56,.8],title:[50,64,1.15],subtitle:[50,71,.9],elapsed:[31,82,.9],progress:[50,82,1.1],duration:[69,82,.9],prev:[41,91,1],play:[50,91,1.35],next:[59,91,1]}},
+    {id:"card",name:"레이어드 카드",bg:"card",positions:{clock:[50,21,.95],date:[50,34,.85],label:[20,52,.85],title:[43,60,1.15],subtitle:[43,68,.9],elapsed:[18,81,.9],progress:[46,81,1.15],duration:[78,81,.9],prev:[70,91,1],play:[82,91,1.5],next:[93,91,1]}},
+    {id:"minimal",name:"미니멀 플로팅",bg:"minimal",positions:{clock:[73,30,.95],date:[73,42,.8],label:[22,58,.7],title:[34,66,1.05],subtitle:[34,73,.8],elapsed:[22,84,.8],progress:[45,84,.8],duration:[68,84,.8],prev:[75,84,.8],play:[84,84,1.8],next:[93,84,.8]}}
+];
+const DOCK_DEFAULT_WIDGETS = {
+    clock:{x:50,y:28,width:100,height:100,visible:true,font:"system",style:"plain",clockStyle:"digital"},
+    date:{x:50,y:44,width:100,height:100,visible:true,font:"system",style:"plain"},
+    label:{x:25,y:62,width:100,height:100,visible:true,font:"mono",style:"plain"},
+    title:{x:43,y:69,width:100,height:100,visible:true,font:"system",style:"plain"},
+    subtitle:{x:42,y:77,width:100,height:100,visible:true,font:"system",style:"plain"},
+    elapsed:{x:20,y:88,width:100,height:100,visible:true,font:"mono",style:"plain"},
+    progress:{x:50,y:84,width:100,height:100,visible:true,font:"system",style:"plain"},
+    duration:{x:80,y:88,width:100,height:100,visible:true,font:"mono",style:"plain"},
+    prev:{x:40,y:89,width:100,height:100,visible:true,font:"system",style:"plain"},
+    play:{x:50,y:89,width:125,height:125,visible:true,font:"system",style:"plain"},
+    next:{x:60,y:89,width:100,height:100,visible:true,font:"system",style:"plain"}
+};
+let dockSettings = {preset:"classic",basePreset:"classic",widgets:{}};
+let selectedDockWidget = "clock";
+let dockDragState = null;
+let dockLongPressTimer = null;
+let dockHintTimer = null;
+
+function makeDockLayout(presetId) {
+    const preset = DOCK_PRESETS.find(item => item.id === presetId) || DOCK_PRESETS[0];
+    const widgets = JSON.parse(JSON.stringify(DOCK_DEFAULT_WIDGETS));
+    Object.values(widgets).forEach(widget => widget.color = null);
+    Object.entries(preset.positions).forEach(([key,[x,y,scale]]) => Object.assign(widgets[key],{x,y,width:Math.round(scale*100),height:Math.round(scale*100)}));
+    if (presetId === "card") {
+        ["label","title","subtitle"].forEach(key => widgets[key].style = "glass");
+        widgets.progress.style = "pill";
+        widgets.clock.clockStyle = "serif";
+    } else if (presetId === "neon") {
+        widgets.clock.clockStyle = "outline";
+        ["prev","play","next"].forEach(key => widgets[key].style = "filled");
+        widgets.progress.style = "pill";
+        widgets.label.font = widgets.elapsed.font = widgets.duration.font = "mono";
+    } else if (presetId === "split") {
+        ["title","subtitle","progress"].forEach(key => widgets[key].style = "glass");
+        widgets.clock.clockStyle = "bold";
+    } else if (presetId === "minimal") {
+        ["label","subtitle"].forEach(key => widgets[key].visible = false);
+        widgets.clock.clockStyle = "thin";
+        ["prev","play","next"].forEach(key => widgets[key].style = "plain");
+    }
+    return {preset:presetId,basePreset:presetId,widgets};
+}
+
+function loadDockSettings() {
+    try {
+        const saved = JSON.parse(localStorage.getItem("dock_screen_settings") || "null");
+        if (saved && typeof saved === "object" && saved.widgets) {
+            const base = makeDockLayout(saved.basePreset || (saved.preset === "custom" ? "classic" : saved.preset));
+            dockSettings = {...base,...saved,widgets:{...base.widgets,...saved.widgets}};
+            Object.keys(base.widgets).forEach(key => dockSettings.widgets[key] = {...base.widgets[key],...(saved.widgets[key] || {})});
+        } else {
+            const legacy = saved || {};
+            dockSettings = makeDockLayout(legacy.preset || "classic");
+            if (Number.isFinite(Number(legacy.clockX))) dockSettings.widgets.clock.x = Number(legacy.clockX);
+            if (Number.isFinite(Number(legacy.clockY))) dockSettings.widgets.clock.y = Number(legacy.clockY);
+            if (Number.isFinite(Number(legacy.clockSize))) dockSettings.widgets.clock.width = dockSettings.widgets.clock.height = Math.round(Number(legacy.clockSize)/22*100);
+            if (Number.isFinite(Number(legacy.musicX))) {
+                const cx = Number(legacy.musicX), cy = Number(legacy.musicY || 76);
+                Object.assign(dockSettings.widgets.title,{x:cx-18,y:cy-8});
+                Object.assign(dockSettings.widgets.subtitle,{x:cx-18,y:cy-1});
+                Object.assign(dockSettings.widgets.progress,{x:cx,y:cy+11,width:Number(legacy.musicScale)||100});
+                Object.assign(dockSettings.widgets.elapsed,{x:cx-34,y:cy+11});
+                Object.assign(dockSettings.widgets.duration,{x:cx+34,y:cy+11});
+                Object.assign(dockSettings.widgets.prev,{x:cx+10,y:cy});
+                Object.assign(dockSettings.widgets.play,{x:cx+22,y:cy,width:125,height:125});
+                Object.assign(dockSettings.widgets.next,{x:cx+34,y:cy});
+            }
+        }
+    } catch (_) {}
+    if (!dockSettings.widgets) dockSettings = makeDockLayout("classic");
+    Object.entries(dockSettings.widgets).forEach(([key,widget]) => {
+        if (!DOCK_DEFAULT_WIDGETS[key]) return;
+        if (!widget || typeof widget !== "object") dockSettings.widgets[key] = widget = {...DOCK_DEFAULT_WIDGETS[key]};
+        ["x","y"].forEach(axis => widget[axis] = Number.isFinite(Number(widget[axis])) ? Math.max(0,Math.min(100,Number(widget[axis]))) : DOCK_DEFAULT_WIDGETS[key][axis]);
+        if (widget.width == null && widget.scale != null) widget.width = widget.scale;
+        if (widget.height == null && widget.scale != null) widget.height = widget.scale;
+        ["width","height"].forEach(axis => widget[axis] = Number.isFinite(Number(widget[axis])) ? Math.max(50,Math.min(260,Number(widget[axis]))) : (DOCK_DEFAULT_WIDGETS[key][axis] || 100));
+        delete widget.scale;
+        widget.visible = widget.visible !== false;
+        if (widget.color !== null && !/^#[0-9a-f]{6}$/i.test(String(widget.color))) widget.color = null;
+        if (!DOCK_FONTS[widget.font]) widget.font = "system";
+        if (!["plain","glass","filled","outline","pill"].includes(widget.style)) widget.style = "plain";
+        if (!["digital","thin","bold","serif","outline"].includes(widget.clockStyle)) widget.clockStyle = "digital";
+    });
+    if (!DOCK_PRESETS.some(preset => preset.id === dockSettings.preset) && dockSettings.preset !== "custom") dockSettings.preset = "custom";
+    if (!DOCK_PRESETS.some(preset => preset.id === dockSettings.basePreset)) dockSettings.basePreset = "classic";
+}
+
+function renderDockPresets() {
+    const container = document.getElementById("dockPresets");
+    container.replaceChildren();
+    DOCK_PRESETS.forEach(preset => {
         const button = document.createElement("button");
         button.type = "button";
-        button.className = "theme-option";
-        button.dataset.themeId = theme.id;
-        button.setAttribute("aria-pressed", String(document.documentElement.dataset.theme === theme.id));
-        button.innerHTML = `<span class="theme-swatch" aria-hidden="true"></span><span class="theme-option-name"></span>`;
-        button.querySelector(".theme-swatch").style.setProperty("--swatch", theme.colors.accent);
-        button.querySelector(".theme-swatch").style.setProperty("--swatch-surface", theme.colors.panel);
-        button.querySelector(".theme-option-name").textContent = theme.label;
-        button.onclick = () => applyTheme(theme.id);
-        themeOptions.appendChild(button);
+        button.className = "dock-preset";
+        button.dataset.presetId = preset.id;
+        button.setAttribute("aria-pressed",String(dockSettings.preset === preset.id));
+        button.textContent = preset.name;
+        button.title = preset.id === "split" ? "좌측 시계와 우측 음악 조작" : preset.id === "neon" ? "윤곽 시계와 강조된 컨트롤" : preset.id === "card" ? "시계와 카드형 트랙 정보" : preset.id === "minimal" ? "간결한 배치와 큰 재생 버튼" : "중앙 시계와 하단 컨트롤";
+        button.onclick = () => applyDockPreset(preset.id);
+        container.appendChild(button);
     });
+}
+
+function renderDockComponents() {
+    const container = document.getElementById("dockComponents");
+    container.replaceChildren();
+    DOCK_WIDGET_INFO.forEach(([key,label]) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "dock-component";
+        button.dataset.widget = key;
+        button.textContent = label;
+        button.onclick = () => selectDockWidget(key);
+        container.appendChild(button);
+    });
+}
+
+function applyDockPreset(presetId) {
+    dockSettings = makeDockLayout(presetId);
+    selectedDockWidget = "clock";
+    applyDockSettings(true);
+    updateDockInspector();
+}
+
+function applyDockSettings(persist = false) {
+    dockView.dataset.preset = dockSettings.preset === "custom" ? dockSettings.basePreset : dockSettings.preset;
+    document.querySelectorAll("[data-dock-widget]").forEach(element => {
+        const key = element.dataset.dockWidget, widget = dockSettings.widgets[key];
+        if (!widget) return;
+        element.style.setProperty("--widget-x",`${widget.x}%`);
+        element.style.setProperty("--widget-y",`${widget.y}%`);
+        element.style.setProperty("--widget-width",String(widget.width/100));
+        element.style.setProperty("--widget-height",String(widget.height/100));
+        element.style.setProperty("--widget-font",DOCK_FONTS[widget.font] || DOCK_FONTS.system);
+        element.style.color = widget.color || "";
+        element.dataset.style = widget.style;
+        element.dataset.customColor = String(Boolean(widget.color));
+        element.dataset.clockStyle = widget.clockStyle || "digital";
+        element.hidden = !widget.visible;
+        element.classList.toggle("selected",key === selectedDockWidget && dockStage.classList.contains("editing"));
+    });
+    document.querySelectorAll(".dock-preset").forEach(button => {
+        button.classList.toggle("active",button.dataset.presetId === dockSettings.preset);
+        button.setAttribute("aria-pressed",String(button.dataset.presetId === dockSettings.preset));
+    });
+    document.querySelectorAll(".dock-component").forEach(button => {
+        const widget = dockSettings.widgets[button.dataset.widget];
+        button.classList.toggle("active",button.dataset.widget === selectedDockWidget);
+        button.classList.toggle("is-hidden",!widget.visible);
+    });
+    if (persist) localStorage.setItem("dock_screen_settings",JSON.stringify(dockSettings));
+}
+
+function selectDockWidget(key) {
+    if (!dockSettings.widgets[key]) return;
+    selectedDockWidget = key;
+    applyDockSettings();
+    updateDockInspector();
+}
+
+function updateDockInspector() {
+    const widget = dockSettings.widgets[selectedDockWidget];
+    const label = DOCK_WIDGET_INFO.find(([key]) => key === selectedDockWidget)?.[1] || "위젯";
+    document.getElementById("dockSelectedName").textContent = label;
+    document.getElementById("dockWidgetVisible").checked = widget.visible;
+    ["x","y","width","height"].forEach(key => {
+        const control = document.getElementById(`widget${key[0].toUpperCase()}${key.slice(1)}`);
+        const output = document.getElementById(`widget${key[0].toUpperCase()}${key.slice(1)}Value`);
+        control.value = widget[key];
+        output.textContent = `${widget[key]}%`;
+    });
+    document.getElementById("widgetFont").value = widget.font;
+    document.getElementById("dockWidgetUseTheme").checked = !widget.color;
+    document.getElementById("widgetColor").value = widget.color || getComputedStyle(document.documentElement).getPropertyValue("--text").trim() || "#ffffff";
+    document.getElementById("widgetColor").disabled = !widget.color;
+    document.getElementById("widgetStyle").value = widget.style;
+    document.getElementById("clockStyleControl").classList.toggle("hidden",selectedDockWidget !== "clock");
+    document.getElementById("widgetClockStyle").value = widget.clockStyle || "digital";
+}
+
+function updateSelectedDockWidget(key,value) {
+    const widget = dockSettings.widgets[selectedDockWidget];
+    widget[key] = key === "visible" ? value : ["font","style","clockStyle","color"].includes(key) ? value : Number(value);
+    dockSettings.preset = "custom";
+    applyDockSettings(true);
+    updateDockInspector();
+}
+
+function setDockEditing(enabled) {
+    dockStage.classList.toggle("editing",enabled);
+    document.getElementById("dockCustomizer").classList.add("hidden");
+    document.getElementById("dockCustomizeToggle").setAttribute("aria-expanded",String(enabled));
+    document.getElementById("dockCustomizeToggle").textContent = enabled ? "편집 완료" : "화면 꾸미기";
+    document.getElementById("dockPropertiesToggle").classList.toggle("visible",enabled);
+    document.getElementById("dockPropertiesToggle").setAttribute("aria-expanded","false");
+    if (enabled) {
+        if (app.classList.contains("dock-fullscreen")) setDockFullscreen(false);
+        document.getElementById("dockCustomizer").classList.add("hidden");
+        applyDockSettings();
+        updateDockInspector();
+    }
+}
+
+function setDockPropertiesVisible(visible) {
+    const panel = document.getElementById("dockCustomizer");
+    const shouldShow = visible && dockStage.classList.contains("editing");
+    panel.classList.toggle("hidden",!shouldShow);
+    document.getElementById("dockPropertiesToggle").setAttribute("aria-expanded",String(shouldShow));
+    if (shouldShow) updateDockInspector();
+}
+
+function initializeDockView() {
+    loadDockSettings();
+    renderDockPresets();
+    renderDockComponents();
+    applyDockSettings();
+    selectDockWidget("clock");
+    document.getElementById("dockCustomizeToggle").onclick = () => {
+        setDockEditing(!dockStage.classList.contains("editing"));
+    };
+    document.getElementById("dockPropertiesToggle").onclick = () => setDockPropertiesVisible(document.getElementById("dockCustomizer").classList.contains("hidden"));
+    document.getElementById("dockEditorDone").onclick = () => setDockPropertiesVisible(false);
+    document.getElementById("dockWidgetVisible").onchange = event => updateSelectedDockWidget("visible",event.target.checked);
+    document.getElementById("widgetX").oninput = event => updateSelectedDockWidget("x",event.target.value);
+    document.getElementById("widgetY").oninput = event => updateSelectedDockWidget("y",event.target.value);
+    document.getElementById("widgetWidth").oninput = event => updateSelectedDockWidget("width",event.target.value);
+    document.getElementById("widgetHeight").oninput = event => updateSelectedDockWidget("height",event.target.value);
+    document.getElementById("widgetFont").onchange = event => updateSelectedDockWidget("font",event.target.value);
+    document.getElementById("widgetColor").oninput = event => updateSelectedDockWidget("color",event.target.value);
+    document.getElementById("dockWidgetUseTheme").onchange = event => {
+        document.getElementById("widgetColor").disabled = event.target.checked;
+        updateSelectedDockWidget("color",event.target.checked ? null : document.getElementById("widgetColor").value);
+    };
+    document.getElementById("widgetStyle").onchange = event => updateSelectedDockWidget("style",event.target.value);
+    document.getElementById("widgetClockStyle").onchange = event => updateSelectedDockWidget("clockStyle",event.target.value);
+    document.getElementById("dockDeleteWidget").onclick = () => updateSelectedDockWidget("visible",false);
+    document.getElementById("dockResetLayout").onclick = () => applyDockPreset(dockSettings.basePreset || "classic");
+    dockStage.addEventListener("pointerdown",event => {
+        if (app.classList.contains("dock-fullscreen")) {
+            clearTimeout(dockLongPressTimer);
+            dockLongPressTimer = setTimeout(() => setDockFullscreen(false),3000);
+        }
+        if (!dockStage.classList.contains("editing")) return;
+        const element = event.target.closest("[data-dock-widget]");
+        if (!element) return;
+        if (!document.getElementById("dockCustomizer").classList.contains("hidden")) setDockPropertiesVisible(false);
+        event.preventDefault();
+        const key = element.dataset.dockWidget;
+        selectDockWidget(key);
+        const widget = dockSettings.widgets[key];
+        const bounds = dockStage.getBoundingClientRect();
+        const resizeX = Boolean(event.target.closest(".dock-resize-handle-x"));
+        const resizeY = Boolean(event.target.closest(".dock-resize-handle-y"));
+        dockDragState = {key,pointerId:event.pointerId,startX:event.clientX,startY:event.clientY,x:widget.x,y:widget.y,widgetWidth:widget.width,widgetHeight:widget.height,resizeAxis:resizeX?"x":resizeY?"y":null,width:bounds.width,height:bounds.height};
+        element.setPointerCapture(event.pointerId);
+    });
+    dockStage.addEventListener("pointermove",event => {
+        if (!dockDragState || dockDragState.pointerId !== event.pointerId) return;
+        const state = dockDragState, widget = dockSettings.widgets[state.key];
+        const dx = (event.clientX-state.startX)/state.width*100;
+        const dy = (event.clientY-state.startY)/state.height*100;
+        if (state.resizeAxis === "x") widget.width = Math.round(Math.max(50,Math.min(260,state.widgetWidth+dx*1.7)));
+        else if (state.resizeAxis === "y") widget.height = Math.round(Math.max(50,Math.min(260,state.widgetHeight+dy*1.7)));
+        else {
+            const snapX = 100/24, snapY = 100/12;
+            widget.x = Math.round(Math.max(0,Math.min(100,Math.round((state.x+dx)/snapX)*snapX))*100)/100;
+            widget.y = Math.round(Math.max(0,Math.min(100,Math.round((state.y+dy)/snapY)*snapY))*100)/100;
+        }
+        dockSettings.preset="custom";
+        applyDockSettings();
+        updateDockInspector();
+    });
+    ["pointerup","pointercancel"].forEach(type => dockStage.addEventListener(type,event => {
+        if (dockDragState?.pointerId === event.pointerId) {
+            dockDragState=null;
+            localStorage.setItem("dock_screen_settings",JSON.stringify(dockSettings));
+        }
+        clearTimeout(dockLongPressTimer);
+    }));
+    document.getElementById("dockFullscreen").onclick = () => setDockFullscreen(!app.classList.contains("dock-fullscreen"));
+    document.getElementById("dockPrev").onclick = () => { if (!dockStage.classList.contains("editing")) prev(); };
+    document.getElementById("dockNext").onclick = () => { if (!dockStage.classList.contains("editing")) next(true); };
+    document.getElementById("dockPlay").onclick = () => {
+        if (dockStage.classList.contains("editing")) return;
+        if (!audio.src) playButton.click();
+        else if (audio.paused) playAudio();
+        else audio.pause();
+    };
+    dockRange.oninput = () => { if (!dockStage.classList.contains("editing") && Number.isFinite(audio.duration)) audio.currentTime = Number(dockRange.value); };
+    document.getElementById("dockCustomizer").addEventListener("pointerdown",event => event.stopPropagation());
+    document.getElementById("dockHoldHint").addEventListener("pointerdown",event => event.stopPropagation());
+    updateDockClock();
+    syncDockAudio();
+    setInterval(updateDockClock,1000);
+}
+
+function setDockFullscreen(enabled) {
+    app.classList.toggle("dock-fullscreen",enabled);
+    navbar.classList.toggle("hidden",enabled);
+    document.getElementById("dockFullscreen").setAttribute("aria-pressed",String(enabled));
+    document.getElementById("dockFullscreen").textContent = enabled ? "전체 화면 종료" : "전체 화면";
+    document.getElementById("dockHoldHint").classList.toggle("visible",enabled);
+    clearTimeout(dockHintTimer);
+    if (enabled) dockHintTimer = setTimeout(() => document.getElementById("dockHoldHint").classList.remove("visible"),2800);
+    const nativeDisplay = window.Capacitor?.Plugins?.DockDisplay;
+    if (nativeDisplay?.setFullscreen) {
+        nativeDisplay.setFullscreen({enabled}).catch(error => {
+            console.warn("가로 전체 화면 전환 실패:",error);
+            if (enabled && screen.orientation?.lock) screen.orientation.lock("landscape").catch(() => {});
+            else if (!enabled && screen.orientation?.unlock) screen.orientation.unlock();
+        });
+    } else if (screen.orientation) {
+        if (enabled && screen.orientation.lock) screen.orientation.lock("landscape").catch(() => {});
+        if (!enabled && screen.orientation.unlock) screen.orientation.unlock();
+    }
+}
+
+function updateDockClock() {
+    const nowDate = new Date();
+    dockClock.textContent = new Intl.DateTimeFormat("ko-KR",{hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).format(nowDate);
+    document.getElementById("dockDate").textContent = new Intl.DateTimeFormat("ko-KR",{weekday:"long",year:"numeric",month:"long",day:"numeric"}).format(nowDate);
+}
+
+function syncDockAudio() {
+    dockTitle.textContent = activeSong ? activeSong.name.replace(/\.[^.]+$/,"") : "재생 중인 음악이 없습니다";
+    dockSubtitle.textContent = activeSong ? (activeSong.parentFolder || "Local Music") : "음악을 선택하면 여기에 표시됩니다";
+    document.getElementById("dockNow").textContent = format(audio.currentTime || 0);
+    document.getElementById("dockDuration").textContent = Number.isFinite(audio.duration) ? format(audio.duration) : "0:00";
+    dockRange.max = Number.isFinite(audio.duration) ? audio.duration : 0;
+    dockRange.value = Number.isFinite(audio.currentTime) ? audio.currentTime : 0;
+    const playing = Boolean(activeSong && !audio.paused && !audio.ended);
+    document.getElementById("dockPlay").innerHTML = playing
+        ? '<svg viewBox="0 0 24 24"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>'
+        : '<svg viewBox="0 0 24 24"><path d="M7 5v14l12-7z"/></svg>';
+    document.getElementById("dockPlay").setAttribute("aria-label",playing ? "일시정지" : "재생");
 }
 
 function applyVisibleTabs(tabIds, shouldSwitch = true) {
@@ -1243,12 +1955,15 @@ function applyVisibleTabs(tabIds, shouldSwitch = true) {
 function activateFirstVisibleTab() {
     const first = TAB_ORDER.find(tabId => visibleTabs.includes(tabId)) || "playlist";
     if (first === "youtube") switchToYoutube();
+    else if (first === "dock") switchToDock();
     else switchMode(first);
 }
 
 function initializeSettings() {
     renderThemeOptions();
-    applyTheme(localStorage.getItem("music_theme") || "graphite", false);
+    const savedTheme=localStorage.getItem("music_theme")||"graphite";
+    if (savedTheme === "custom") applyTheme("custom",false);
+    else applyTheme(savedTheme,false);
     let savedTabs = TAB_ORDER;
     try {
         const parsed = JSON.parse(localStorage.getItem("music_visible_tabs") || "null");
@@ -1261,6 +1976,7 @@ function initializeSettings() {
 
     document.getElementById("openSettings").onclick = () => settingsPanel.classList.remove("hidden");
     document.getElementById("closeSettings").onclick = () => settingsPanel.classList.add("hidden");
+    document.getElementById("themeCustomApply").onclick = () => applyCustomTheme(true);
     settingsPanel.onclick = event => {
         if (event.target === settingsPanel) settingsPanel.classList.add("hidden");
     };
@@ -1550,6 +2266,7 @@ document.getElementById("playlistTab").onclick = () => switchMode("playlist");
 document.getElementById("repeatTab").onclick = () => switchMode("repeat");
 document.getElementById("favoritesTab").onclick = () => switchMode("favorites");
 document.getElementById("youtubeTab").onclick = switchToYoutube;
+document.getElementById("dockTab").onclick = switchToDock;
 
 youtubeApiKey.value = localStorage.getItem("youtube_data_api_key") || "";
 document.getElementById("youtubeSaveKey").onclick = () => {
@@ -1593,7 +2310,9 @@ function resetYoutubePlayerHost() {
 function switchToYoutube() {
     if (currentTab === "youtube") return;
 
+    clearDockMode();
     currentTab = "youtube";
+    syncNotificationModes();
     stopPlayback();
     if (isCapacitor && window.Capacitor.Plugins.MediaSession?.setPlaybackState) {
         window.Capacitor.Plugins.MediaSession.setPlaybackState({ playbackState: "none" }).catch(() => {});
@@ -1616,6 +2335,8 @@ function switchMode(newMode) {
     if (currentTab === newMode && mode === newMode && currentSongs.length) { render(); return; }
 
     stopYoutubePlayback();
+    const returningFromDock = currentTab === "dock" && mode === newMode;
+    clearDockMode();
     currentTab = newMode;
     app.classList.remove("youtube-mode");
     document.querySelector("#app header").classList.remove("hidden");
@@ -1628,7 +2349,7 @@ function switchMode(newMode) {
         window.Capacitor.Plugins.BackgroundMode.enable().catch(() => {});
     }
     mode = newMode;
-    stopPlayback();
+    if (!returningFromDock) stopPlayback();
     currentSongs = getSongsForMode(mode);
     selectedSubfolder = "ALL";
 
@@ -1640,14 +2361,52 @@ function switchMode(newMode) {
     document.getElementById("favoritesTab").classList.toggle("active", mode === "favorites");
     document.getElementById("youtubeTab").classList.remove("active");
 
-    document.getElementById("shuffle").classList.remove("active");
-    document.getElementById("repeat").classList.remove("active");
     shuffle = false;
-    repeatMode = 0;
+    repeatMode = newMode === "repeat" ? 1 : 0;
+    player.classList.toggle("repeat-mode",newMode === "repeat");
+    document.getElementById("shuffle").classList.remove("active");
+    document.getElementById("repeat").classList.toggle("active", repeatMode === 1);
+    document.getElementById("repeat").title = repeatMode ? "한 곡 반복 켜짐" : "한 곡 반복 꺼짐";
+    syncNotificationModes();
     search.value = "";
 
     renderSubfolderChips();
     render();
+}
+
+function clearDockMode() {
+    if (app.classList.contains("dock-fullscreen")) setDockFullscreen(false);
+    app.classList.remove("dock-mode","dock-fullscreen");
+    navbar.classList.remove("hidden");
+    navbar.classList.remove("dock-navbar");
+    dockView.classList.add("hidden");
+    document.getElementById("dockCustomizer").classList.add("hidden");
+    document.getElementById("dockCustomizeToggle").setAttribute("aria-expanded","false");
+    document.getElementById("dockCustomizeToggle").textContent = "화면 꾸미기";
+    document.getElementById("dockPropertiesToggle").classList.remove("visible");
+    document.getElementById("dockPropertiesToggle").setAttribute("aria-expanded","false");
+    dockStage.classList.remove("editing");
+    document.getElementById("dockHoldHint").classList.remove("visible");
+    clearTimeout(dockLongPressTimer);
+}
+
+function switchToDock() {
+    if (currentTab === "dock") return;
+    if (currentTab === "youtube") stopYoutubePlayback();
+    currentTab = "dock";
+    navbar.classList.add("dock-navbar");
+    app.classList.remove("youtube-mode");
+    app.classList.add("dock-mode");
+    document.querySelector("#app header").classList.add("hidden");
+    folderChips.classList.add("hidden");
+    info.classList.add("hidden");
+    list.classList.add("hidden");
+    youtubeView.classList.add("hidden");
+    player.classList.add("hidden");
+    dockView.classList.remove("hidden");
+    document.querySelectorAll(".nav-button").forEach(button => button.classList.remove("active"));
+    document.getElementById("dockTab").classList.add("active");
+    syncDockAudio();
 }
 
 async function searchYoutube() {
@@ -2115,6 +2874,7 @@ function releaseCurrentURL() {
 
 function stopPlayback() {
     audio.pause();
+    audio.loop = false;
     audio.removeAttribute("src");
     audio.load();
     releaseCurrentURL();
@@ -2138,6 +2898,7 @@ async function loadSong(i, auto = true) {
 
     index = i;
     activeSong = currentSongs[i];
+    syncDockAudio();
     syncMusicWidget(true);
 
     try {
@@ -2165,7 +2926,7 @@ async function loadSong(i, auto = true) {
         }
 
         audio.playbackRate = speed;
-        audio.loop = mode === "repeat";
+        audio.loop = mode === "repeat" || repeatMode === 1;
 
         const songTitle = activeSong.name.replace(/\.[^.]+$/, "");
         const subTitle = activeSong.parentFolder || "Local Music";
@@ -2180,7 +2941,7 @@ async function loadSong(i, auto = true) {
         syncMediaSessionMetadata(songTitle, subTitle);
 
         if (auto) {
-            await audio.play();
+            await playAudio();
         }
     } catch (error) {
         console.error("음악 재생 실패:", error);
@@ -2198,7 +2959,7 @@ playButton.onclick = () => {
         if (filtered.length) loadSong(filtered[0].i, true);
         return;
     }
-    audio.paused ? audio.play().catch(showPlaybackError) : audio.pause();
+    audio.paused ? playAudio() : audio.pause();
 };
 
 function next(manual = false) {
@@ -2235,35 +2996,56 @@ function prev() {
 document.getElementById("next").onclick = () => next(true);
 document.getElementById("prev").onclick = prev;
 document.getElementById("shuffle").onclick = () => {
-    if (mode !== "playlist") return;
-    shuffle = !shuffle;
-    document.getElementById("shuffle").classList.toggle("active", shuffle);
+    toggleShuffle();
 };
 document.getElementById("repeat").onclick = () => {
-    if (mode !== "playlist") return;
+    toggleRepeat();
+};
+
+function toggleShuffle() {
+    if (mode === "repeat") return;
+    shuffle = !shuffle;
+    document.getElementById("shuffle").classList.toggle("active", shuffle);
+    syncNotificationModes();
+}
+
+function toggleRepeat() {
+    if (mode === "repeat") return;
     repeatMode = (repeatMode + 1) % 2;
+    audio.loop = repeatMode === 1;
     const btn = document.getElementById("repeat");
     btn.classList.toggle("active", repeatMode === 1);
-    btn.title = repeatMode === 1 ? "목록 반복 켜짐" : "목록 반복 꺼짐";
-};
+    btn.title = repeatMode === 1 ? "한 곡 반복 켜짐" : "한 곡 반복 꺼짐";
+    syncNotificationModes();
+}
 
 // =========================================================
 // 오디오 이벤트 및 미디어 상태 동기화
 // =========================================================
-audio.onended = () => { if (mode !== "repeat" && !audio.loop) next(false); };
+audio.onended = () => {
+    if (mode === "repeat" || repeatMode === 1) {
+        audio.currentTime = 0;
+        playAudio();
+        return;
+    }
+    next(false);
+};
 audio.onerror = () => { if (activeSong) showPlaybackError(); };
 audio.onplay = () => {
     playButton.innerHTML = iconPause;
     syncMediaSessionState(true);
     syncMusicWidget(true);
+    syncDockAudio();
 };
 audio.onpause = () => {
     playButton.innerHTML = iconPlay;
     syncMediaSessionState(false);
     syncMusicWidget(true);
+    syncDockAudio();
 };
 
 audio.ontimeupdate = () => {
+    syncDockAudio();
     if (Number.isFinite(audio.duration)) {
         range.max = audio.duration;
         range.value = audio.currentTime;
@@ -2283,6 +3065,7 @@ audio.onloadedmetadata = () => {
     range.max = Number.isFinite(audio.duration) ? audio.duration : 0;
     duration.textContent = format(audio.duration);
     syncMusicWidget(true);
+    syncDockAudio();
 };
 range.oninput = () => { if (Number.isFinite(audio.duration)) audio.currentTime = Number(range.value); };
 audio.onseeked = () => syncMusicWidget(true);
@@ -2308,7 +3091,7 @@ async function syncMediaSessionState(isPlaying) {
 
 if ("mediaSession" in navigator) {
     const handlers = {
-        play: () => audio.play().catch(showPlaybackError),
+        play: () => playAudio(),
         pause: () => audio.pause(),
         nexttrack: () => next(true),
         previoustrack: prev,
@@ -2340,6 +3123,8 @@ function format(sec) {
 // 초기 스토리지 데이터 로드 실행
 loadSavedData();
 initializeSettings();
+initializeEqualizer();
+initializeDockView();
 </script>
 
 </body>

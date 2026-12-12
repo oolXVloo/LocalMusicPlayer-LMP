@@ -21,6 +21,7 @@ public class MainActivity extends BridgeActivity {
         registerPlugin(PictureInPicturePlugin.class);
         registerPlugin(MusicWidgetPlugin.class);
         registerPlugin(AppSettingsPlugin.class);
+        registerPlugin(DockDisplayPlugin.class);
         MusicWidgetProvider.savePendingAction(this, getIntent());
         super.onCreate(savedInstanceState);
         activeInstance = new WeakReference<>(this);
