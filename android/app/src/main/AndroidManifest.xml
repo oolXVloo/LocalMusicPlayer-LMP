@@ -56,6 +56,7 @@
 
         <receiver
             android:name=".MusicWidgetProvider"
+            android:label="@string/music_widget_label"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
@@ -64,6 +65,35 @@
                 android:name="android.appwidget.provider"
                 android:resource="@xml/music_widget_info" />
         </receiver>
+
+        <receiver
+            android:name=".MusicCdWidgetProvider"
+            android:label="@string/music_widget_cd_label"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/music_widget_cd_info" />
+        </receiver>
+
+        <receiver
+            android:name=".MusicQueueWidgetProvider"
+            android:label="@string/music_widget_queue_label"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/music_widget_queue_info" />
+        </receiver>
+
+        <service
+            android:name=".MusicQueueWidgetService"
+            android:exported="false"
+            android:permission="android.permission.BIND_REMOTEVIEWS" />
 
         <receiver
             android:name=".MusicWidgetActionReceiver"

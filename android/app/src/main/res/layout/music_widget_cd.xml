@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/widget_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/widget_background"
+    android:orientation="vertical"
+    android:padding="8dp">
+
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1">
+
+            <ImageView
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:importantForAccessibility="no"
+                android:scaleType="fitCenter"
+                android:src="@drawable/widget_cd_disc" />
+
+            <ImageView
+                android:id="@+id/widget_cd_label"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:importantForAccessibility="no"
+                android:scaleType="fitCenter"
+                android:src="@drawable/widget_cd_label" />
+        </FrameLayout>
+
+        <TextView
+            android:id="@+id/widget_title"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:ellipsize="end"
+            android:gravity="center"
+            android:maxLines="1"
+            android:text="음악을 재생하세요"
+            android:textColor="#FFFFFF"
+            android:textSize="13sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/widget_divider"
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="#494949"
+            android:layout_marginTop="5dp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="34dp"
+            android:layout_marginTop="3dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <ImageButton
+                android:id="@+id/widget_shuffle"
+                style="@style/MusicWidgetButton"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:contentDescription="셔플"
+                android:padding="7dp"
+                android:src="@drawable/widget_ic_shuffle" />
+
+            <ImageButton
+                android:id="@+id/widget_previous"
+                style="@style/MusicWidgetButton"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:contentDescription="이전 곡"
+                android:padding="7dp"
+                android:src="@drawable/widget_ic_previous" />
+
+            <ImageButton
+                android:id="@+id/widget_play_pause"
+                style="@style/MusicWidgetButton"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:contentDescription="재생 또는 일시정지"
+                android:padding="4dp"
+                android:src="@drawable/widget_ic_play" />
+
+            <ImageButton
+                android:id="@+id/widget_next"
+                style="@style/MusicWidgetButton"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:contentDescription="다음 곡"
+                android:padding="7dp"
+                android:src="@drawable/widget_ic_next" />
+
+            <ImageButton
+                android:id="@+id/widget_repeat"
+                style="@style/MusicWidgetButton"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:contentDescription="한 곡 반복"
+                android:padding="7dp"
+                android:src="@drawable/widget_ic_repeat" />
+        </LinearLayout>
+</LinearLayout>

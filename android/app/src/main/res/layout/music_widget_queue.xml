@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/widget_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/widget_background"
+    android:orientation="vertical"
+    android:paddingLeft="12dp"
+    android:paddingTop="8dp"
+    android:paddingRight="12dp"
+    android:paddingBottom="4dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="40dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/widget_title"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="8dp"
+                android:layout_weight="1"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:text="음악을 재생하세요"
+                android:textColor="#FFFFFF"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <ImageButton
+                android:id="@+id/widget_shuffle"
+                style="@style/MusicWidgetButton"
+                android:layout_width="34dp"
+                android:layout_height="36dp"
+                android:contentDescription="셔플"
+                android:padding="7dp"
+                android:src="@drawable/widget_ic_shuffle" />
+
+            <ImageButton
+                android:id="@+id/widget_previous"
+                style="@style/MusicWidgetButton"
+                android:layout_width="34dp"
+                android:layout_height="36dp"
+                android:contentDescription="이전 곡"
+                android:padding="7dp"
+                android:src="@drawable/widget_ic_previous" />
+
+            <ImageButton
+                android:id="@+id/widget_play_pause"
+                style="@style/MusicWidgetButton"
+                android:layout_width="34dp"
+                android:layout_height="36dp"
+                android:contentDescription="재생 또는 일시정지"
+                android:padding="4dp"
+                android:src="@drawable/widget_ic_play" />
+
+            <ImageButton
+                android:id="@+id/widget_next"
+                style="@style/MusicWidgetButton"
+                android:layout_width="34dp"
+                android:layout_height="36dp"
+                android:contentDescription="다음 곡"
+                android:padding="7dp"
+                android:src="@drawable/widget_ic_next" />
+
+            <ImageButton
+                android:id="@+id/widget_repeat"
+                style="@style/MusicWidgetButton"
+                android:layout_width="34dp"
+                android:layout_height="36dp"
+                android:contentDescription="한 곡 반복"
+                android:padding="7dp"
+                android:src="@drawable/widget_ic_repeat" />
+        </LinearLayout>
+
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="20dp">
+
+            <ProgressBar
+                android:id="@+id/widget_progress"
+                style="?android:attr/progressBarStyleHorizontal"
+                android:layout_width="match_parent"
+                android:layout_height="4dp"
+                android:layout_gravity="center_vertical"
+                android:max="1000"
+                android:progressBackgroundTint="#494949"
+                android:progressTint="#FF5252" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:orientation="horizontal">
+                <TextView android:id="@+id/widget_seek_0" style="@style/MusicWidgetSeekZone" />
+                <TextView android:id="@+id/widget_seek_1" style="@style/MusicWidgetSeekZone" />
+                <TextView android:id="@+id/widget_seek_2" style="@style/MusicWidgetSeekZone" />
+                <TextView android:id="@+id/widget_seek_3" style="@style/MusicWidgetSeekZone" />
+                <TextView android:id="@+id/widget_seek_4" style="@style/MusicWidgetSeekZone" />
+            </LinearLayout>
+        </FrameLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="6dp"
+            android:orientation="horizontal">
+
+            <Chronometer
+                android:id="@+id/widget_position"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:textColor="#BDBDBD"
+                android:textSize="11sp" />
+
+            <TextView
+                android:id="@+id/widget_duration"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="0:00"
+                android:textColor="#BDBDBD"
+                android:textSize="11sp" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/widget_divider"
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="#494949" />
+
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1">
+
+            <ListView
+                android:id="@+id/widget_queue_list"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:divider="#33888888"
+                android:dividerHeight="1dp" />
+
+            <TextView
+                android:id="@+id/widget_queue_empty"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:gravity="center"
+                android:text="앱에서 음악 목록을 선택하세요"
+                android:textColor="#BDBDBD"
+                android:textSize="13sp" />
+        </FrameLayout>
+</LinearLayout>

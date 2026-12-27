@@ -26,6 +26,10 @@ public class MusicWidgetActionReceiver extends BroadcastReceiver {
         if (source != null) {
             launch.putExtra(MusicWidgetProvider.EXTRA_WIDGET_ACTION,
                     source.getStringExtra(MusicWidgetProvider.EXTRA_WIDGET_ACTION));
+            if (source.hasExtra(MusicWidgetProvider.EXTRA_ITEM_ID)) {
+                launch.putExtra(MusicWidgetProvider.EXTRA_ITEM_ID,
+                        source.getStringExtra(MusicWidgetProvider.EXTRA_ITEM_ID));
+            }
             if (source.hasExtra(MusicWidgetProvider.EXTRA_SEEK_PERCENT)) {
                 launch.putExtra(MusicWidgetProvider.EXTRA_SEEK_PERCENT,
                         source.getFloatExtra(MusicWidgetProvider.EXTRA_SEEK_PERCENT, -1f));

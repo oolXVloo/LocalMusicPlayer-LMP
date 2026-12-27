@@ -1,68 +1,154 @@
 (() => {
     'use strict';
-    const key='lmp_tutorial_seen_v2';
+    const SEEN_KEY='lmp_tutorial_seen_v3';
+    const settings=document.getElementById('settingsPanel');
+    const app=document.getElementById('app');
+
+    // screen: 단계를 보여 주기 전에 준비할 화면. event: 직접 해 보면 자동으로 넘어가는 동작.
     const steps=[
-        {title:'음악 찾기',text:'검색창을 눌러 곡이나 폴더 이름을 입력해 보세요.',target:'#search',event:'focusin'},
-        {title:'파일 트리',text:'폴더를 선택하면 하위 폴더가 위쪽에 표시됩니다. 폴더를 눌러 해당 음악만 볼 수 있어요. 폴더가 없다면 폴더 변경에서 선택하세요.',target:'#folderChips .chip, #folderChips button',fallback:'#changeFolders',optional:true},
-        {title:'즐겨찾기',text:'곡 옆의 별 버튼을 눌러 즐겨찾기에 추가해 보세요.',target:'.favorite-button',optional:true},
-        {title:'재생',text:'실제 재생 버튼을 눌러 음악을 재생하거나 일시정지해 보세요.',target:'#play',event:'click',optional:true},
-        {title:'셔플과 반복',text:'셔플 버튼으로 순서를 섞고 반복 버튼으로 한 곡을 반복할 수 있어요.',target:'#shuffle',event:'click',optional:true},
-        {title:'설정 열기',text:'톱니바퀴 버튼을 눌러 설정을 열어 보세요.',target:'#openSettings',event:'click'},
-        {title:'테마 바꾸기',text:'마음에 드는 테마를 직접 선택해 보세요. 사용자 지정에서 배경색, 글자색, 강조색도 바꿀 수 있습니다.',target:'#themeOptions .theme-option',event:'click',settings:true,optional:true},
-        {title:'설정 닫기',text:'닫기 버튼을 눌러 음악 화면으로 돌아가세요.',target:'#closeSettings',event:'click',settings:true},
-        {title:'안내 완료',text:'설정에서 언제든 사용법 튜토리얼을 다시 볼 수 있습니다.'}
+        {icon:'👋',title:'LMP에 오신 걸 환영해요',text:'1분이면 충분해요. 표시된 곳을 직접 눌러 보거나 [다음]으로 넘기세요.'},
+        {icon:'🔍',title:'음악 찾기',text:'곡 이름이나 폴더 이름으로 검색할 수 있어요.',target:'#search',screen:'music'},
+        {icon:'📁',title:'폴더별로 보기',text:'폴더를 누르면 그 안의 음악만 모아서 보여 줘요.',target:'#folderChips',screen:'music'},
+        {icon:'⭐',title:'즐겨찾기',text:'별을 누르면 즐겨찾기 탭에 모여요.',target:'.favorite-button',event:'click',screen:'music'},
+        {icon:'▶️',title:'재생',text:'재생 버튼을 눌러 보세요. 화면을 꺼도 음악은 계속 나와요.',target:'#play',event:'click',screen:'music'},
+        {icon:'🔀',title:'셔플과 반복',text:'왼쪽은 순서 섞기, 오른쪽은 한 곡 반복이에요.',target:'.controls',screen:'music'},
+        {icon:'📺',title:'YouTube 대기열',text:'YouTube 링크를 붙여넣고 [추가]를 누르면 대기열에 쌓여요. youtu.be와 Shorts 링크도 돼요.',target:'#youtubeForm',screen:'youtube'},
+        {icon:'🎨',title:'테마 바꾸기',text:'마음에 드는 색을 골라 보세요. 홈 화면 위젯에도 함께 적용돼요.',target:'#themeOptions',event:'click',screen:'settings'},
+        {icon:'🧩',title:'홈 화면 위젯',text:'홈 화면을 길게 눌러 위젯에서 LMP를 찾아보세요. 4x1 컨트롤, 2x2 CD, 4x4 대기열 세 가지가 있어요.'},
+        {icon:'🎉',title:'준비 끝!',text:'설정의 [사용법 튜토리얼 다시 보기]에서 언제든 다시 볼 수 있어요.'}
     ];
+
     const layer=document.createElement('div');
-    layer.className='tutorial-layer';layer.hidden=true;
-    layer.innerHTML='<div class="tutorial-spot" hidden></div><section class="tutorial-caption" aria-label="사용 안내"><small></small><h2></h2><p></p><div class="tutorial-actions"></div></section>';
+    layer.className='tutorial-layer';
+    layer.hidden=true;
+    layer.innerHTML=`
+        <div class="tutorial-spot"></div>
+        <section class="tutorial-card" role="dialog" aria-labelledby="tutorialTitle" aria-describedby="tutorialText">
+            <div class="tutorial-top">
+                <div class="tutorial-progress" role="progressbar" aria-label="튜토리얼 진행" aria-valuemin="1"><i></i></div>
+                <span class="tutorial-count"></span>
+                <button type="button" class="tutorial-skip">건너뛰기</button>
+            </div>
+            <div class="tutorial-body">
+                <span class="tutorial-icon" aria-hidden="true"></span>
+                <div aria-live="polite"><h2 id="tutorialTitle"></h2><p id="tutorialText"></p></div>
+            </div>
+            <div class="tutorial-actions">
+                <button type="button" class="tutorial-back">이전</button>
+                <button type="button" class="tutorial-next"></button>
+            </div>
+        </section>`;
     document.body.appendChild(layer);
-    const spot=layer.querySelector('.tutorial-spot'), caption=layer.querySelector('section'), actions=layer.querySelector('.tutorial-actions');
-    let index=0,running=false,target=null,listener=null;
-    const visible=el=>el && el.getClientRects().length && getComputedStyle(el).visibility!=='hidden';
-    function find(){
-        const s=steps[index];
-        if(!s.target)return null;
-        return [...document.querySelectorAll(s.target)].find(visible) || (s.fallback && [...document.querySelectorAll(s.fallback)].find(visible)) || null;
-    }
-    function position(){
-        if(!running)return;
-        target=find();
-        const r=target && target.getBoundingClientRect();
-        spot.hidden=!r || r.bottom<0 || r.top>innerHeight;
-        caption.classList.toggle('top',!!r && r.top>innerHeight*.48);
-        if(!spot.hidden)Object.assign(spot.style,{left:Math.max(1,r.left-3)+'px',top:Math.max(1,r.top-3)+'px',width:r.width+6+'px',height:r.height+6+'px'});
-    }
-    function finish(){running=false;layer.hidden=true;try{localStorage.setItem(key,'1');}catch(_){}}
-    function next(){if(index===steps.length-1)finish();else{index++;render();}}
-    function button(label,fn){const b=document.createElement('button');b.type='button';b.textContent=label;b.onclick=fn;actions.appendChild(b);}
-    function render(){
-        const s=steps[index];
-        caption.querySelector('small').textContent=(index+1)+' / '+steps.length;
-        caption.querySelector('h2').textContent=s.title;caption.querySelector('p').textContent=s.text;
-        actions.replaceChildren();
-        if(index>0)button('이전',()=>{
-            if(steps[index].settings && !steps[index-1].settings && index!==5) document.getElementById('closeSettings').click();
-            index--;render();
-        });
-        button(index===steps.length-1?'완료':'건너뛰기',index===steps.length-1?finish:next);
-        if(!s.event)button('다음',next);
-        position();
-        if(s.settings && target && (target.getBoundingClientRect().top<0 || target.getBoundingClientRect().bottom>innerHeight)) target.scrollIntoView({block:'center'});
-    }
-    function start(){if(running)return;index=0;running=true;layer.hidden=false;render();}
-    function handle(e){
-        if(!running)return;
-        const s=steps[index], el=find();
-        if(s.event===e.type && el && (el===e.target || el.contains(e.target))) {
-            const current=index;
-            setTimeout(()=>{if(running && index===current)next();},0);
+    const $=selector=>layer.querySelector(selector);
+    const spot=$('.tutorial-spot'), card=$('.tutorial-card'), progress=$('.tutorial-progress');
+
+    let active=[], index=0, running=false, frame=0;
+
+    const isVisible=element=>element.getClientRects().length>0 && getComputedStyle(element).visibility!=='hidden';
+    const findTarget=()=>active[index].target ? [...document.querySelectorAll(active[index].target)].find(isVisible) || null : null;
+
+    function prepareScreen(screen) {
+        settings.classList.toggle('hidden',screen!=='settings');
+        if (screen==='youtube') switchMode('youtube');
+        if (screen==='music' && !['playlist','repeat','favorites'].includes(currentTab)) {
+            const tab=['playlist','repeat','favorites'].find(id=>visibleTabs.includes(id));
+            if (tab) switchMode(tab);
         }
     }
-    document.addEventListener('click',handle,true);document.addEventListener('focusin',handle,true);
-    document.getElementById('replayTutorial').addEventListener('click',()=>{document.getElementById('closeSettings').click();start();});
-    window.addEventListener('resize',position);document.addEventListener('scroll',position,true);
-    new MutationObserver(()=>{if(running)position();}).observe(document.getElementById('app'),{attributes:true,subtree:true,attributeFilter:['class']});
-    function maybeStart(){try{if(localStorage.getItem(key)==='1')return;}catch(_){} if(!document.getElementById('app').classList.contains('hidden'))start();}
-    new MutationObserver(maybeStart).observe(document.getElementById('app'),{attributes:true,attributeFilter:['class']});
+
+    // 대상이 위쪽에 있으면 카드를 아래에, 아래쪽에 있으면 위에 둔다.
+    function position() {
+        if (!running) return;
+        const target=findTarget();
+        const box=target?.getBoundingClientRect();
+        const height=card.offsetHeight, gap=16, edge=12;
+        layer.classList.toggle('no-target',!box);
+        if (!box) {
+            card.style.top=Math.max(edge,(innerHeight-height)/2)+'px';
+            return;
+        }
+        const top=Math.max(4,box.top-6), bottom=Math.min(innerHeight-4,box.bottom+6);
+        Object.assign(spot.style,{
+            left:Math.max(4,box.left-6)+'px',
+            top:top+'px',
+            width:Math.min(innerWidth-8,box.width+12)+'px',
+            height:Math.max(0,bottom-top)+'px'
+        });
+        const below=innerHeight-bottom>=top;
+        const wanted=below ? bottom+gap : top-gap-height;
+        card.style.top=Math.max(edge,Math.min(innerHeight-height-edge,wanted))+'px';
+    }
+
+    function schedulePosition() {
+        cancelAnimationFrame(frame);
+        frame=requestAnimationFrame(position);
+    }
+
+    function render() {
+        const step=active[index], last=index===active.length-1;
+        prepareScreen(step.screen);
+        $('.tutorial-icon').textContent=step.icon;
+        $('#tutorialTitle').textContent=step.title;
+        $('#tutorialText').textContent=step.text;
+        $('.tutorial-count').textContent=`${index+1} / ${active.length}`;
+        $('.tutorial-progress i').style.width=`${(index+1)/active.length*100}%`;
+        progress.setAttribute('aria-valuemax',active.length);
+        progress.setAttribute('aria-valuenow',index+1);
+        $('.tutorial-skip').hidden=last;
+        $('.tutorial-back').hidden=index===0;
+        $('.tutorial-next').textContent=last ? '시작하기' : '다음';
+        findTarget()?.scrollIntoView({block:step.screen==='settings' ? 'start' : 'nearest'});
+        position();
+        $('.tutorial-next').focus({preventScroll:true});
+    }
+
+    function go(offset) {
+        index=Math.max(0,Math.min(active.length-1,index+offset));
+        render();
+    }
+
+    function finish() {
+        running=false;
+        layer.hidden=true;
+        settings.classList.add('hidden');
+        try { localStorage.setItem(SEEN_KEY,'1'); } catch (_) {}
+    }
+
+    function start() {
+        if (running) return;
+        const hasMusicTab=visibleTabs.some(id=>['playlist','repeat','favorites'].includes(id));
+        active=steps.filter(step=>
+            (step.screen!=='youtube' || visibleTabs.includes('youtube')) && (step.screen!=='music' || hasMusicTab));
+        index=0;
+        running=true;
+        layer.hidden=false;
+        render();
+    }
+
+    $('.tutorial-next').onclick=()=>index===active.length-1 ? finish() : go(1);
+    $('.tutorial-back').onclick=()=>go(-1);
+    $('.tutorial-skip').onclick=finish;
+
+    document.addEventListener('click',event=>{
+        if (!running || active[index].event!=='click') return;
+        const target=findTarget(), step=index;
+        if (target && target!==event.target && !target.contains(event.target)) return;
+        // 누른 결과가 잠깐 보인 뒤 넘어간다.
+        if (target) setTimeout(()=>{ if (running && index===step) go(1); },600);
+    },true);
+    document.addEventListener('keydown',event=>{ if (running && event.key==='Escape') finish(); });
+    document.getElementById('replayTutorial').addEventListener('click',start);
+    window.addEventListener('resize',schedulePosition);
+    document.addEventListener('scroll',schedulePosition,true);
+    new MutationObserver(()=>{ if (running) schedulePosition(); })
+        .observe(app,{attributes:true,childList:true,subtree:true,attributeFilter:['class']});
+
+    // 폴더 선택을 마치고 플레이어가 처음 열릴 때 시작한다.
+    function maybeStart() {
+        if (app.classList.contains('hidden')) return;
+        try { if (localStorage.getItem(SEEN_KEY)==='1') return; } catch (_) {}
+        start();
+    }
+    new MutationObserver(maybeStart).observe(app,{attributes:true,attributeFilter:['class']});
     maybeStart();
 })();
