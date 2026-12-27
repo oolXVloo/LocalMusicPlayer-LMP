@@ -9,7 +9,6 @@ android {
 
 apply from: "../capacitor-cordova-android-plugins/cordova.variables.gradle"
 dependencies {
-    implementation project(':anuradev-capacitor-background-mode')
     implementation project(':capacitor-filesystem')
     implementation project(':capawesome-capacitor-file-picker')
     implementation project(':capgo-capacitor-media-session')

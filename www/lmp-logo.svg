@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 204 56" role="img" aria-label="Local Music Player">
+                    <svg x="0" y="4" width="48" height="48" viewBox="0 0 72 72" aria-hidden="true">
+                        <defs>
+                            <linearGradient id="brandBackground" x1="8" y1="4" x2="64" y2="68" gradientUnits="userSpaceOnUse"><stop stop-color="#222631"/><stop offset="1" stop-color="#101217"/></linearGradient>
+                            <linearGradient id="brandAccent" x1="55" y1="23" x2="64" y2="33" gradientUnits="userSpaceOnUse"><stop stop-color="#FF7182"/><stop offset="1" stop-color="#FF4058"/></linearGradient>
+                        </defs>
+                        <rect x="1" y="1" width="70" height="70" rx="20" fill="url(#brandBackground)"/>
+                        <rect x="1.5" y="1.5" width="69" height="69" rx="19.5" fill="none" stroke="#FFFFFF" stroke-opacity=".09"/>
+                        <g transform="translate(7.2 7.2) scale(.8)" fill="none" stroke="#F5F6F8" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M13 19v32h10"/><path d="M28 51V19l9 17 9-17v32"/><path d="M53 51V19h4a9 9 0 0 1 0 18h-4"/>
+                        </g>
+                        <g transform="translate(7.2 7.2) scale(.8)"><circle cx="59.2" cy="28" r="4.2" fill="url(#brandAccent)"/><path d="M58 25.5v5l4-2.5z" fill="#FFFFFF"/></g>
+                    </svg>
+                    <g fill="currentColor" font-family="system-ui, sans-serif">
+                        <text x="58" y="26" font-size="15" font-weight="700" letter-spacing="1.2">LOCAL MUSIC</text>
+                        <text x="58" y="44" font-size="12" font-weight="600" letter-spacing="2.6" opacity=".72">PLAYER</text>
+                    </g>
+                </svg>

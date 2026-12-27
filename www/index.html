@@ -175,6 +175,10 @@ header{
     gap:12px;
 }
 
+.header-brand{display:block;width:160px;height:44px;flex:0 0 auto;color:var(--text)}
+.header-brand svg{display:block;width:100%;height:100%}
+.header-mode-title{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
 h1{
     margin:0;
     font-size:24px;
@@ -853,7 +857,27 @@ button:disabled{
 <main id="app" class="hidden">
     <header>
         <div class="header-row">
-            <h1 id="modeTitle">Music</h1>
+            <span class="header-brand">
+                <svg id="headerLogo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 204 56" role="img" aria-label="Local Music Player">
+                    <svg x="0" y="4" width="48" height="48" viewBox="0 0 72 72" aria-hidden="true">
+                        <defs>
+                            <linearGradient id="brandBackground" x1="8" y1="4" x2="64" y2="68" gradientUnits="userSpaceOnUse"><stop stop-color="#222631"/><stop offset="1" stop-color="#101217"/></linearGradient>
+                            <linearGradient id="brandAccent" x1="55" y1="23" x2="64" y2="33" gradientUnits="userSpaceOnUse"><stop stop-color="#FF7182"/><stop offset="1" stop-color="#FF4058"/></linearGradient>
+                        </defs>
+                        <rect x="1" y="1" width="70" height="70" rx="20" fill="url(#brandBackground)"/>
+                        <rect x="1.5" y="1.5" width="69" height="69" rx="19.5" fill="none" stroke="#FFFFFF" stroke-opacity=".09"/>
+                        <g transform="translate(7.2 7.2) scale(.8)" fill="none" stroke="#F5F6F8" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M13 19v32h10"/><path d="M28 51V19l9 17 9-17v32"/><path d="M53 51V19h4a9 9 0 0 1 0 18h-4"/>
+                        </g>
+                        <g transform="translate(7.2 7.2) scale(.8)"><circle cx="59.2" cy="28" r="4.2" fill="url(#brandAccent)"/><path d="M58 25.5v5l4-2.5z" fill="#FFFFFF"/></g>
+                    </svg>
+                    <g fill="currentColor" font-family="system-ui, sans-serif">
+                        <text x="58" y="26" font-size="15" font-weight="700" letter-spacing="1.2">LOCAL MUSIC</text>
+                        <text x="58" y="44" font-size="12" font-weight="600" letter-spacing="2.6" opacity=".72">PLAYER</text>
+                    </g>
+                </svg>
+            </span>
+            <h1 id="modeTitle" class="header-mode-title">Music</h1>
             <button class="settings-button" id="openSettings" aria-label="설정" title="설정">
                 <svg viewBox="0 0 24 24" aria-hidden="true">
                     <path d="M19.14 12.94c.04-.3.06-.61.06-.94s-.02-.64-.07-.94l2.03-1.58a.5.5 0 0 0 .12-.64l-1.92-3.32a.5.5 0 0 0-.61-.22l-2.39.96a7.1 7.1 0 0 0-1.63-.94L14.37 2.8a.49.49 0 0 0-.49-.4h-3.76a.49.49 0 0 0-.49.4l-.36 2.52a7.1 7.1 0 0 0-1.63.94l-2.39-.96a.5.5 0 0 0-.61.22L2.72 8.84a.5.5 0 0 0 .12.64l2.03 1.58c-.05.31-.07.63-.07.94s.02.63.07.94l-2.03 1.58a.5.5 0 0 0-.12.64l1.92 3.32c.12.21.37.3.61.22l2.39-.96c.5.39 1.05.71 1.63.94l.36 2.52c.04.23.25.4.49.4h3.76c.24 0 .45-.17.49-.4l.36-2.52c.58-.23 1.13-.55 1.63-.94l2.39.96c.23.09.49 0 .61-.22l1.92-3.32a.5.5 0 0 0-.12-.64l-2.03-1.58z"/>
@@ -953,6 +977,7 @@ button:disabled{
                     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
                 </button>
             </div>
+            <button id="replayTutorial" class="settings-action">사용법 튜토리얼 다시 보기</button>
 
             <section class="settings-group" aria-labelledby="equalizerHeading">
                 <h3 id="equalizerHeading">이퀄라이저</h3>
@@ -1382,15 +1407,6 @@ function syncNotificationModes() {
 // =========================================================
 async function initCapacitorBridge() {
     if (!isCapacitor) return;
-
-    // 백그라운드 재생 활성화
-    if (window.Capacitor.Plugins.BackgroundMode) {
-        try {
-            await window.Capacitor.Plugins.BackgroundMode.enable();
-        } catch (e) {
-            console.log("BackgroundMode error:", e);
-        }
-    }
 
     // 네이티브 MediaSession 버튼은 addListener가 아니라 ActionHandler로 연결한다.
     const mediaSession = window.Capacitor.Plugins.MediaSession;
@@ -2317,9 +2333,6 @@ function switchToYoutube() {
     if (isCapacitor && window.Capacitor.Plugins.MediaSession?.setPlaybackState) {
         window.Capacitor.Plugins.MediaSession.setPlaybackState({ playbackState: "none" }).catch(() => {});
     }
-    if (isCapacitor && window.Capacitor.Plugins.BackgroundMode?.disable) {
-        window.Capacitor.Plugins.BackgroundMode.disable().catch(() => {});
-    }
     app.classList.add("youtube-mode");
     document.querySelector("#app header").classList.remove("hidden");
     folderChips.classList.add("hidden");
@@ -2345,9 +2358,6 @@ function switchMode(newMode) {
     list.classList.remove("hidden");
     youtubeView.classList.add("hidden");
     player.classList.remove("hidden");
-    if (isCapacitor && window.Capacitor.Plugins.BackgroundMode?.enable) {
-        window.Capacitor.Plugins.BackgroundMode.enable().catch(() => {});
-    }
     mode = newMode;
     if (!returningFromDock) stopPlayback();
     currentSongs = getSongsForMode(mode);
@@ -3126,6 +3136,8 @@ initializeSettings();
 initializeEqualizer();
 initializeDockView();
 </script>
+<link rel="stylesheet" href="tutorial.css">
+<script src="tutorial.js"></script>
 
 </body>
 </html>
