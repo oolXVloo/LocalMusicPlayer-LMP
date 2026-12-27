@@ -23,6 +23,7 @@ public class MainActivity extends BridgeActivity {
         registerPlugin(AppSettingsPlugin.class);
         registerPlugin(DockDisplayPlugin.class);
         registerPlugin(BackgroundPlaybackPlugin.class);
+        registerPlugin(YoutubeQueueStoragePlugin.class);
         MusicWidgetProvider.savePendingAction(this, getIntent());
         super.onCreate(savedInstanceState);
         activeInstance = new WeakReference<>(this);

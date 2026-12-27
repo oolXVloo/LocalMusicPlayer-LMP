@@ -2007,15 +2007,11 @@ function loadSavedData() {
         favoriteSongIds = JSON.parse(
             localStorage.getItem("music_favorites") || "[]"
         );
-        youtubeQueueItems = JSON.parse(
-            localStorage.getItem("youtube_music_queue") || "[]"
-        ).filter(item => /^[A-Za-z0-9_-]{11}$/.test(item?.videoId || "")).map(makeYoutubeSong);
     } catch (error) {
         console.error("저장된 음악 목록을 불러오지 못했습니다.", error);
         playlistSongs = [];
         repeatSongs = [];
         favoriteSongIds = [];
-        youtubeQueueItems = [];
     }
 
     updateSetup();
@@ -2315,13 +2311,54 @@ function makeYoutubeSong({ videoId, title, channel, duration }) {
     };
 }
 
-function persistYoutubeQueue() {
-    localStorage.setItem("youtube_music_queue", JSON.stringify(youtubeQueueItems.map(song => ({
+// 앱에서는 기기 저장소에 기록이 끝날 때까지 기다릴 수 있도록 Promise를 돌려준다.
+async function persistYoutubeQueue() {
+    const queue = JSON.stringify(youtubeQueueItems.map(song => ({
         videoId: song.videoId,
         title: song.name,
         channel: song.parentFolder,
         duration: song.duration
-    }))));
+    })));
+    try { localStorage.setItem("youtube_music_queue", queue); } catch (_) {}
+    if (!isCapacitor) return true;
+    try {
+        await window.Capacitor.Plugins.YoutubeQueueStorage.save({ queue });
+        return true;
+    } catch (error) {
+        console.error("YouTube 대기열을 저장하지 못했습니다.", error);
+        return false;
+    }
+}
+
+function parseYoutubeQueue(text) {
+    try {
+        return JSON.parse(text || "[]")
+            .filter(item => /^[A-Za-z0-9_-]{11}$/.test(item?.videoId || ""))
+            .map(makeYoutubeSong);
+    } catch (error) {
+        console.error("저장된 YouTube 대기열을 읽지 못했습니다.", error);
+        return [];
+    }
+}
+
+async function loadYoutubeQueue() {
+    let saved = null;
+    if (isCapacitor) {
+        try {
+            saved = (await window.Capacitor.Plugins.YoutubeQueueStorage.load()).queue ?? null;
+        } catch (error) {
+            console.error("YouTube 대기열을 불러오지 못했습니다.", error);
+        }
+    }
+    // 이전 버전에서 localStorage에만 저장한 대기열은 기기 저장소로 옮긴다.
+    const needsMigration = saved === null;
+    if (needsMigration) saved = localStorage.getItem("youtube_music_queue");
+    youtubeQueueItems = parseYoutubeQueue(saved);
+    if (needsMigration && youtubeQueueItems.length) await persistYoutubeQueue();
+    if (mode === "youtube") {
+        currentSongs = youtubeQueueItems;
+        render();
+    }
 }
 
 // 지원: youtube.com/watch, music.youtube.com, youtu.be, /shorts, /live, /embed
@@ -2346,6 +2383,7 @@ function parseYoutubeVideoId(input) {
 
 youtubeForm.onsubmit = async event => {
     event.preventDefault();
+    await youtubeQueueLoaded; // 저장된 목록을 읽기 전에 추가해 덮어쓰는 일을 막는다.
     const videoId = parseYoutubeVideoId(youtubeLink.value);
     if (!videoId) {
         youtubeStatus.textContent = youtubeLink.value.trim()
@@ -2366,11 +2404,13 @@ youtubeForm.onsubmit = async event => {
     try {
         const info = await fetchYoutubeInfo(videoId);
         youtubeQueueItems.push(makeYoutubeSong({ videoId, ...info }));
-        persistYoutubeQueue();
+        const saving = persistYoutubeQueue();
         if (mode === "youtube") render();
         youtubeLink.value = "";
         youtubeLink.blur();
-        youtubeStatus.textContent = "대기열에 추가했습니다.";
+        youtubeStatus.textContent = await saving
+            ? "대기열에 추가하고 기기에 저장했습니다."
+            : "대기열에 추가했지만 기기에 저장하지 못했습니다.";
     } catch (error) {
         youtubeStatus.textContent = error.message;
     } finally {
@@ -2955,6 +2995,7 @@ function format(sec) {
 
 // 초기 스토리지 데이터 로드 실행
 loadSavedData();
+const youtubeQueueLoaded = loadYoutubeQueue();
 initializeSettings();
 initializeEqualizer();
 initializeDockView();
