@@ -16,12 +16,26 @@ android {
             ignoreAssetsPattern = '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~'
         }
     }
+    // 홈 화면 앱이 이전 버전의 위젯 리소스를 쥐고 있어도 위젯이 깨지지 않도록 리소스 ID를 고정한다.
+    // 리소스를 추가한 뒤에는 다음 명령으로 목록을 갱신해 함께 커밋한다.
+    //   gradlew :app:updateStableIds
+    androidResources {
+        def stableIds = file('stable-ids.txt')
+        if (stableIds.exists()) additionalParameters '--stable-ids', stableIds.absolutePath
+    }
     buildTypes {
         release {
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
         }
     }
+}
+
+tasks.register('updateStableIds', Copy) {
+    dependsOn 'processDebugResources'
+    from layout.buildDirectory.file('intermediates/stable_resource_ids_file/debug/processDebugResources/stableIds.txt')
+    into projectDir
+    rename { 'stable-ids.txt' }
 }
 
 repositories {
